@@ -1,0 +1,7 @@
+{
+  "slug": "reconnaissance",
+  "title": "Reconnaissance",
+  "icon": "🔍",
+  "category": "Reconnaissance",
+  "html": "<h3>Exploit searching</h3><ul><li><code>searchsploit &lt;keyword&gt;</code></li><li><code>searchsploit -w &lt;keyword&gt;</code></li><li><code>searchsploit --id &lt;EDB-ID&gt;</code></li><li><code>searchsploit -x &lt;EDB-ID | path&gt;</code></li></ul><h3>Examples</h3><ul><li><code>searchsploit apache 2.4</code></li><li><code>searchsploit -w \"wordpress plugin\"</code></li></ul><h3>dnsrecon</h3><ul><li><code>dnsrecon -d &lt;domain&gt;</code></li><li><code>dnsrecon -d &lt;domain&gt; -t std</code> (standard scan)</li><li><code>dnsrecon -d &lt;domain&gt; -t brt -D &lt;wordlist&gt;</code> (bruteforce subdomains)</li><li><code>dnsrecon -d &lt;domain&gt; -t axfr</code> (attempt zone transfer)</li></ul><h3>Examples</h3><ul><li><code>dnsrecon -d example.com</code></li><li><code>dnsrecon -d example.com -t brt -D /usr/share/wordlists/seclists/Discovery/DNS/subdomains-top1million-5000.txt</code></li></ul><aside class=\"callout\"><div><span class=\"icon\">💡</span></div><div><p>Tip: Wrap multi-word queries in quotes to improve results.</p></div></aside><a class=\"note-internal\" href=\"#/blog/web-application-recon\"><span class=\"note-internal-label\">Related write-up</span><span class=\"note-internal-title\">Web Application Recon</span><span class=\"note-internal-arrow\">→</span></a>"
+}

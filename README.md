@@ -27,7 +27,7 @@ npm run dev
 
 - Main content: `src/App.tsx`
 - Visual styling: `src/index.css`
-- Field notes: `src/data/notes-index.json` and `src/data/notes/*.json`
+- Blog posts: `src/data/blog-index.json` and `src/data/blog/*.json`
 - Page metadata: `index.html`
 - Resume PDF: `public/Kareem-Mousa-Mahmoud-Resume.pdf`
 - GitHub Pages deployment: `.github/workflows/deploy.yml`

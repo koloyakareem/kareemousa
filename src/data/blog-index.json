@@ -37,7 +37,7 @@
     "icon": "🕸️",
     "category": "Exploitation",
     "order": 5,
-    "summary": "OWASP Top 10 field notes: SQL injection, XSS, command injection, and reference payloads."
+    "summary": "OWASP Top 10 write-up: SQL injection, XSS, command injection, and reference payloads."
   },
   {
     "slug": "active-directory",
