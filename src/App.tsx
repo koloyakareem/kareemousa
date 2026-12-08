@@ -307,9 +307,9 @@ function Home() {
           <div className="contact-links">
              <a className="contact-link" href="mailto:kareemousa17@gmail.com" data-testid="link-email">kareemousa17@gmail.com <small>Email <ArrowUpRight size={13} /></small></a>
              <a className="contact-link" href="tel:+201124316703" data-testid="link-phone">+20 11 2431 6703 <small>Phone <ArrowUpRight size={13} /></small></a>
-             <div className="contact-link contact-link-static" data-testid="link-linkedin">LinkedIn <small>Profile link from résumé</small></div>
-             <div className="contact-link contact-link-static" data-testid="link-github">GitHub <small>Profile link from résumé</small></div>
-             <div className="contact-link contact-link-static" data-testid="link-tryhackme">TryHackMe <small>Profile link from résumé</small></div>
+             <a className="contact-link" href="https://www.linkedin.com/in/kareemousa/" target="_blank" rel="noopener" data-testid="link-linkedin">LinkedIn <small>Profile <ArrowUpRight size={13} /></small></a>
+             <a className="contact-link" href="https://github.com/koloyakareem" target="_blank" rel="noopener" data-testid="link-github">GitHub <small>Profile <ArrowUpRight size={13} /></small></a>
+             <a className="contact-link" href="https://tryhackme.com/p/koloyakareem17" target="_blank" rel="noopener" data-testid="link-tryhackme">TryHackMe <small>Profile <ArrowUpRight size={13} /></small></a>
           </div>
         </div>
         <div className="container footer">
