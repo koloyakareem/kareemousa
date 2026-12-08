@@ -1,0 +1,7 @@
+{
+  "slug": "post-compromising-enumeration",
+  "title": "Post-compromising enumeration",
+  "icon": "🪢",
+  "category": "Active Directory",
+  "html": "<h2>1) Using ldapdomaindump (LDAP)</h2><pre><code>ldapdomaindump ldaps://&lt;dc_ip_address&gt; -u 'DOMAIN\\user' -p &lt;password&gt;</code></pre><p>then you should get files dumped in your directory with .grep , .html , .json</p><h2>2) Using BloodHound</h2><ol start=\"1\" type=\"1\"><li>Install BloodHound and Neo4j.</li><li>Collect data from the domain controller:<pre><code>bloodhound-python -d &lt;DOMAIN.local&gt; -u &lt;user&gt; -p &lt;password&gt; -ns &lt;dc_ip_address&gt; -c all</code></pre><ul><li><code>-ns</code> → name server (DC IP)</li><li><code>-c</code> → which data to collect</li><li>Output: you should get a folder containing <code>.json</code> files</li></ul></li><li>Start BloodHound:<pre><code>sudo bloodhound-start</code></pre></li><li>Log in to Neo4j, then in the BloodHound UI upload all the generated <code>.json</code> files.</li><li>Explore results via <strong>Explore → Cypher → Saved Queries</strong>.</li></ol><h2>3) Using PlumHound</h2><p><em>TODO: add steps/commands for PlumHound enumeration.</em></p>"
+}

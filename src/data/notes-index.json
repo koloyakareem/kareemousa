@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "reconnaissance",
+    "title": "Reconnaissance",
+    "icon": "🔍",
+    "category": "Reconnaissance",
+    "order": 1,
+    "summary": "Exploit-database lookups and DNS enumeration with searchsploit and dnsrecon."
+  },
+  {
+    "slug": "web-application-recon",
+    "title": "Web Application Recon",
+    "icon": "🌐",
+    "category": "Reconnaissance",
+    "order": 2,
+    "summary": "Subdomain enumeration, live-host probing, screenshots, and an end-to-end recon script."
+  },
+  {
+    "slug": "scanning",
+    "title": "Scanning",
+    "icon": "🎣",
+    "category": "Scanning",
+    "order": 3,
+    "summary": "Host discovery, port and service scanning, and web content discovery with Nmap, ffuf, and dirb."
+  },
+  {
+    "slug": "exploits",
+    "title": "Exploits",
+    "icon": "💣",
+    "category": "Exploitation",
+    "order": 4,
+    "summary": "Metasploit workflow, hash cracking, zip and SSH access, and post-exploitation file transfer."
+  },
+  {
+    "slug": "web-application-exploits",
+    "title": "Web Applications Exploits",
+    "icon": "🕸️",
+    "category": "Exploitation",
+    "order": 5,
+    "summary": "OWASP Top 10 field notes: SQL injection, XSS, command injection, and reference payloads."
+  },
+  {
+    "slug": "active-directory",
+    "title": "Active Directory",
+    "icon": "☢️",
+    "category": "Active Directory",
+    "order": 6,
+    "summary": "LLMNR, SMB relay, IPv6, and post-compromise attacks with hash-cracking notes."
+  },
+  {
+    "slug": "post-compromising-enumeration",
+    "title": "Post-compromising enumeration",
+    "icon": "🪢",
+    "category": "Active Directory",
+    "order": 7,
+    "summary": "Enumerating a compromised domain with ldapdomaindump, BloodHound, and PlumHound."
+  },
+  {
+    "slug": "wireless-pentesting",
+    "title": "Wireless PenTesting",
+    "icon": "📶",
+    "category": "Wireless",
+    "order": 8,
+    "summary": "WPA2 PSK and Enterprise assessment: monitor mode, handshake capture, deauth, and cracking."
+  }
+]

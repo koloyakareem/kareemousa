@@ -2,6 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { ArrowDownRight, ArrowUpRight, Check, Download, Menu, X } from 'lucide-react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
+import { FieldNotes } from '@/components/field-notes';
+import { NotePage } from '@/components/note-page';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
@@ -9,6 +11,7 @@ const queryClient = new QueryClient();
 
 const navItems = [
   { label: 'Work', target: 'work' },
+  { label: 'Field notes', target: 'notes' },
   { label: 'Capabilities', target: 'capabilities' },
   { label: 'Approach', target: 'approach' },
   { label: 'Experience', target: 'experience' },
@@ -24,6 +27,7 @@ const caseStudies = [
     result: '50+',
     resultLabel: 'labs completed',
     link: 'View the field notes',
+    note: 'web-application-exploits',
   },
   {
     number: '02',
@@ -34,6 +38,7 @@ const caseStudies = [
     result: 'Full',
     resultLabel: 'domain compromise verified',
     link: 'View the field notes',
+    note: 'active-directory',
   },
   {
     number: '03',
@@ -43,7 +48,8 @@ const caseStudies = [
       'Designed an attack testing framework for an intrusion prevention system, simulating XSS, authentication bypass, race conditions, resource exhaustion, adversarial AI, and OT-specific attacks across network and application layers.',
     result: '100%',
     resultLabel: 'identified bypasses closed',
-    link: 'View the field notes',
+    link: 'Request the field notes',
+    note: null,
   },
 ];
 
@@ -73,7 +79,7 @@ function Home() {
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const sections = ['home', 'work', 'capabilities', 'approach', 'experience', 'contact']
+    const sections = ['home', 'work', 'notes', 'capabilities', 'approach', 'experience', 'contact']
       .map((id) => document.getElementById(id))
       .filter(Boolean) as HTMLElement[];
     const observer = new IntersectionObserver(
@@ -85,6 +91,14 @@ function Home() {
     );
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash && !hash.startsWith('#/')) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    }
   }, []);
 
   const handleResumeDownload = () => {
@@ -197,13 +211,19 @@ function Home() {
                 <div className="work-tag">{study.type}</div>
                 <h3 className="work-title">{study.title}</h3>
                 <p className="work-description">{study.description}</p>
-                <a className="work-link" href={`mailto:kareemousa17@gmail.com?subject=${encodeURIComponent(`${study.title} — field notes`)}`} data-testid={`link-case-study-${study.number}`}>{study.link} <ArrowUpRight size={13} /></a>
+                {study.note ? (
+                  <a className="work-link" href={`#/notes/${study.note}`} data-testid={`link-case-study-${study.number}`}>{study.link} <ArrowUpRight size={13} /></a>
+                ) : (
+                  <a className="work-link" href={`mailto:kareemousa17@gmail.com?subject=${encodeURIComponent(`${study.title} — field notes`)}`} data-testid={`link-case-study-${study.number}`}>{study.link} <ArrowUpRight size={13} /></a>
+                )}
               </div>
               <div className="work-result"><strong>{study.result}</strong><span>{study.resultLabel}</span></div>
             </article>
           ))}
         </div>
       </section>
+
+      <FieldNotes />
 
       <section className="capability-section section" id="capabilities" data-testid="section-capabilities">
         <div className="container capabilities">
@@ -302,12 +322,25 @@ function Home() {
   );
 }
 
+function useHashRoute() {
+  const [hash, setHash] = useState(() => window.location.hash);
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+  return hash;
+}
+
 function App() {
+  const hash = useHashRoute();
+  const noteMatch = hash.match(/^#\/notes\/([a-z0-9-]+)/i);
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <ErrorBoundary>
-          <Home />
+          {noteMatch ? <NotePage slug={noteMatch[1]} /> : <Home />}
         </ErrorBoundary>
         <Toaster />
       </TooltipProvider>
