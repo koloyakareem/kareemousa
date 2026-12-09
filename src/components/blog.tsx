@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   ArrowUpRight,
+  BookOpen,
   Bug,
   Clock3,
   Network,
@@ -10,6 +11,7 @@ import {
   Wifi,
 } from 'lucide-react';
 import { blogIndex, getCategories, getReadTime } from '@/lib/blog';
+import { SectionHead } from '@/components/section-head';
 
 const categoryIcons: Record<string, typeof Search> = {
   Reconnaissance: Search,
@@ -35,17 +37,14 @@ export function Blog() {
   });
 
   return (
-    <section className="tab-panel blog-panel" data-testid="section-blog">
-      <header className="panel-header">
-        <div>
-          <div className="eyebrow">Blog</div>
-          <h2 className="panel-title">Security write-ups.</h2>
-        </div>
-        <p className="panel-lede">
-          Practical notes from labs and engagements: commands I use, attack paths I test, and the
-          reasoning that connects them.
-        </p>
-      </header>
+    <section id="blog" className="pf-section pf-blog" data-testid="section-blog">
+      <div className="pf-container">
+        <SectionHead
+          eyebrow="Write-ups"
+          icon={BookOpen}
+          title="Security write-ups."
+          lede="Practical notes from labs and engagements: commands I use, attack paths I test, and the reasoning that connects them."
+        />
 
       {activeCategory === 'All' && (
         <a className="blog-feature" href={`#/blog/${featured.slug}`} data-testid={`blog-feature-${featured.slug}`}>
@@ -112,6 +111,7 @@ export function Blog() {
             </span>
           </a>
         ))}
+      </div>
       </div>
     </section>
   );
