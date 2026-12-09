@@ -62,5 +62,13 @@
   "category": "Wireless PenTesting",
   "order": 8,
   "summary": "The basics of testing Wi-Fi networks."
+ },
+ {
+  "slug": "android-pentesting",
+  "title": "Android Pentesting",
+  "icon": "🤖",
+  "category": "Android Pentesting",
+  "order": 9,
+  "summary": "Android app and device testing notes are in progress — coming soon."
  }
 ]
