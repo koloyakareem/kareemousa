@@ -1,66 +1,66 @@
 [
-  {
-    "slug": "reconnaissance",
-    "title": "Reconnaissance",
-    "icon": "🔍",
-    "category": "Reconnaissance",
-    "order": 1,
-    "summary": "Exploit-database lookups and DNS enumeration with searchsploit and dnsrecon."
-  },
-  {
-    "slug": "web-application-recon",
-    "title": "Web Application Recon",
-    "icon": "🌐",
-    "category": "Reconnaissance",
-    "order": 2,
-    "summary": "Subdomain enumeration, live-host probing, screenshots, and an end-to-end recon script."
-  },
-  {
-    "slug": "scanning",
-    "title": "Scanning",
-    "icon": "🎣",
-    "category": "Scanning",
-    "order": 3,
-    "summary": "Host discovery, port and service scanning, and web content discovery with Nmap, ffuf, and dirb."
-  },
-  {
-    "slug": "exploits",
-    "title": "Exploits",
-    "icon": "💣",
-    "category": "Exploitation",
-    "order": 4,
-    "summary": "Metasploit workflow, hash cracking, zip and SSH access, and post-exploitation file transfer."
-  },
-  {
-    "slug": "web-application-exploits",
-    "title": "Web Applications Exploits",
-    "icon": "🕸️",
-    "category": "Exploitation",
-    "order": 5,
-    "summary": "OWASP Top 10 write-up: SQL injection, XSS, command injection, and reference payloads."
-  },
-  {
-    "slug": "active-directory",
-    "title": "Active Directory",
-    "icon": "☢️",
-    "category": "Active Directory",
-    "order": 6,
-    "summary": "LLMNR, SMB relay, IPv6, and post-compromise attacks with hash-cracking notes."
-  },
-  {
-    "slug": "post-compromising-enumeration",
-    "title": "Post-compromising enumeration",
-    "icon": "🪢",
-    "category": "Active Directory",
-    "order": 7,
-    "summary": "Enumerating a compromised domain with ldapdomaindump, BloodHound, and PlumHound."
-  },
-  {
-    "slug": "wireless-pentesting",
-    "title": "Wireless PenTesting",
-    "icon": "📶",
-    "category": "Wireless",
-    "order": 8,
-    "summary": "WPA2 PSK and Enterprise assessment: monitor mode, handshake capture, deauth, and cracking."
-  }
+ {
+  "slug": "reconnaissance",
+  "title": "Reconnaissance",
+  "icon": "🔍",
+  "category": "Reconnaissance",
+  "order": 1,
+  "summary": "This section covers the information-gathering (reconnaissance) phase of a penetration test — learning about a target before attacking it."
+ },
+ {
+  "slug": "web-application-recon",
+  "title": "Web Application Recon",
+  "icon": "🌐",
+  "category": "Reconnaissance",
+  "order": 2,
+  "summary": "Before testing a web application you want two lists: every subdomain that exists, and which of those hosts are actually serving a website."
+ },
+ {
+  "slug": "scanning",
+  "title": "Scanning",
+  "icon": "🎣",
+  "category": "Scanning",
+  "order": 3,
+  "summary": "A quick reference for finding hosts, scanning their ports and services, locating hidden web content, and setting up a listener."
+ },
+ {
+  "slug": "exploits",
+  "title": "Exploits",
+  "icon": "💣",
+  "category": "Exploits",
+  "order": 4,
+  "summary": "Once you know a target's services and versions, this page helps you turn that knowledge into access."
+ },
+ {
+  "slug": "web-application-exploits",
+  "title": "Web Applications Exploits",
+  "icon": "🕸️",
+  "category": "Exploits",
+  "order": 5,
+  "summary": "A checklist of common web vulnerabilities from the OWASP Top 10, with example payloads for testing each one."
+ },
+ {
+  "slug": "active-directory",
+  "title": "Active Directory",
+  "icon": "☢️",
+  "category": "Active Directory",
+  "order": 6,
+  "summary": "Active Directory (AD) is the directory service behind most Windows corporate networks: it stores users, computers, and permissions."
+ },
+ {
+  "slug": "post-compromising-enumeration",
+  "title": "Post-compromising enumeration",
+  "icon": "🪢",
+  "category": "Active Directory",
+  "order": 7,
+  "summary": "Once you have a foothold in a domain, enumerate it to map users, groups, computers, and trust relationships."
+ },
+ {
+  "slug": "wireless-pentesting",
+  "title": "Wireless PenTesting",
+  "icon": "📶",
+  "category": "Wireless PenTesting",
+  "order": 8,
+  "summary": "The basics of testing Wi-Fi networks."
+ }
 ]

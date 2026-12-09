@@ -1251,3 +1251,69 @@ h1, h2, h3, h4, p { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- Regenerated notes (glossary + explainers) ---------- */
+.article-summary { display: none; }
+
+.article-prose .note-lead {
+  margin: 0 0 28px;
+  color: var(--text-soft);
+  font-size: 16.5px;
+  line-height: 1.72;
+}
+
+.article-prose .note-glossary {
+  margin: 0 0 32px;
+  padding: 20px 22px 8px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--violet);
+  border-radius: 10px;
+  background: rgba(139, 92, 246, 0.05);
+}
+.article-prose .note-glossary h2 {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  color: var(--violet-bright);
+  font: 500 9.5px/1 'DM Mono', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.note-glossary dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 26px;
+  margin: 0;
+}
+.note-glossary .term {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.note-glossary dt {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.note-glossary dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.68;
+}
+
+.article-prose .explain {
+  margin: 0 0 16px;
+  padding: 13px 16px;
+  border-left: 2px solid rgba(167, 139, 250, 0.5);
+  border-radius: 0 8px 8px 0;
+  background: rgba(139, 92, 246, 0.06);
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.article-prose .note-link { margin: 12px 0; }
+
+@media (max-width: 720px) {
+  .note-glossary dl { grid-template-columns: minmax(0, 1fr); }
+}
