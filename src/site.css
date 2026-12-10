@@ -1393,6 +1393,17 @@
   color: var(--muted-2);
   font: 500 8.5px/1.5 'DM Mono', monospace;
 }
+.pf-cert-verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--violet-bright);
+  font: 500 8.5px/1.5 'DM Mono', monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.18s ease;
+}
+.pf-cert-verify:hover { color: var(--text); }
 
 .pf-inline-cta {
   display: flex;

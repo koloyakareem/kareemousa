@@ -261,18 +261,18 @@ const projects: Project[] = [
   },
 ];
 
-const certifications: { name: string; issuer: string; area: string; icon: LucideIcon; topics: string[] }[] = [
-  { name: 'Security Operations Center 101 (SOC 101)', issuer: 'TCM Academy', area: 'Security operations', icon: ShieldCheck, topics: ['SOC fundamentals', 'Triage & escalation', 'Detection & monitoring', 'Incident response'] },
+const certifications: { name: string; issuer: string; area: string; icon: LucideIcon; topics: string[]; link?: string }[] = [
+  { name: 'Security Operations Center 101 (SOC 101)', issuer: 'TCM Academy', area: 'Security operations', icon: ShieldCheck, topics: ['SOC fundamentals', 'Triage & escalation', 'Detection & monitoring', 'Incident response'], link: 'https://tcm-sec.com/academy/security-operations-soc-101/' },
   { name: 'Cisco Certified Cybersecurity Associate (CyberOps)', issuer: 'Cisco', area: 'Security operations', icon: ShieldCheck, topics: ['SOC operations', 'Threat detection', 'Incident response', 'Network security'] },
-  { name: 'eLearnSecurity Junior Penetration Tester (eJPT v2)', issuer: 'INE Security', area: 'Penetration testing', icon: ShieldCheck, topics: ['Host & network auditing', 'Web application attacks', 'Pivoting', 'Reporting'] },
-  { name: 'Practical Ethical Hacking (PEH)', issuer: 'ITI Mahara-Tech', area: 'Offensive security', icon: Crosshair, topics: ['Reconnaissance', 'Exploitation', 'Post-exploitation', 'Web attacks'] },
-  { name: 'Red Hat Linux System Administration I', issuer: 'Red Hat', area: 'Linux administration', icon: Terminal, topics: ['Users & permissions', 'Services & systemd', 'Storage basics', 'Bash & automation'] },
-  { name: 'Cisco Certified Network Associate (CCNA) v1.1 200-301', issuer: 'Cisco', area: 'Networking', icon: Network, topics: ['Routing & switching', 'VLANs and trunking', 'IPv4 & IPv6', 'ACLs & security'] },
-  { name: 'OWASP Top 10 (Web)', issuer: 'ITI Mahara-Tech', area: 'Web security', icon: Lock, topics: ['Injection', 'Broken access control', 'XSS & CSRF', 'Security misconfiguration'] },
+  { name: 'eLearnSecurity Junior Penetration Tester (eJPT v2)', issuer: 'INE Security', area: 'Penetration testing', icon: ShieldCheck, topics: ['Host & network auditing', 'Web application attacks', 'Pivoting', 'Reporting'], link: 'https://ine.com/security/certifications/ejpt-certification' },
+  { name: 'Practical Ethical Hacking (PEH)', issuer: 'ITI Mahara-Tech', area: 'Offensive security', icon: Crosshair, topics: ['Reconnaissance', 'Exploitation', 'Post-exploitation', 'Web attacks'], link: 'https://tcm-sec.com/academy/practical-ethical-hacking/' },
+  { name: 'Red Hat Linux System Administration I', issuer: 'Red Hat', area: 'Linux administration', icon: Terminal, topics: ['Users & permissions', 'Services & systemd', 'Storage basics', 'Bash & automation'], link: 'https://www.credly.com/earner/earned/badge/a0c1e7b2-7453-4eca-ba9c-5a14fb5e3cfb' },
+  { name: 'Cisco Certified Network Associate (CCNA) v1.1 200-301', issuer: 'Cisco', area: 'Networking', icon: Network, topics: ['Routing & switching', 'VLANs and trunking', 'IPv4 & IPv6', 'ACLs & security'], link: 'https://www.credly.com/badges/15a97ad3-e10f-4d2a-9836-fa5f851a25a5' },
+  { name: 'OWASP Top 10 (Web)', issuer: 'ITI Mahara-Tech', area: 'Web security', icon: Lock, topics: ['Injection', 'Broken access control', 'XSS & CSRF', 'Security misconfiguration'], link: 'https://maharatech.gov.eg/mod/customcert/verify_certificate.php?code=nUb5aJB18i&qrcode=1' },
   { name: 'Cybersecurity Path Completion', issuer: 'ITI Mahara-Tech', area: 'Cybersecurity foundation', icon: GraduationCap, topics: ['Network security', 'Cryptography basics', 'SOC fundamentals', 'Risk & governance'] },
-  { name: 'Microsoft Cybersecurity Bootcamp', issuer: 'Sprints x Microsoft', area: 'Cybersecurity bootcamp', icon: GraduationCap, topics: ['Security fundamentals', 'Cloud security', 'Threat detection', 'Incident response'] },
-  { name: 'Cybersecurity for Beginners', issuer: 'ITI Mahara-Tech', area: 'Cybersecurity foundation', icon: GraduationCap, topics: ['Network security', 'Cryptography basics', 'SOC fundamentals', 'Risk & governance'] },
-  { name: 'Introduction to Network Security', issuer: 'ITI Mahara-Tech', area: 'Network security', icon: ShieldCheck, topics: ['Threat landscape', 'Defense in depth', 'Access control', 'Secure protocols'] },
+  { name: 'Microsoft Cybersecurity Bootcamp', issuer: 'Sprints x Microsoft', area: 'Cybersecurity bootcamp', icon: GraduationCap, topics: ['Security fundamentals', 'Cloud security', 'Threat detection', 'Incident response'], link: 'https://sprints.ai/en-eg/journeys/learning/ID%20-%20SPR%20-%204W975H/view-certificate-serial' },
+  { name: 'Certified Cybersecurity Foundations', issuer: 'Hackviser', area: 'Cybersecurity foundation', icon: GraduationCap, topics: ['Network security', 'Cryptography basics', 'SOC fundamentals', 'Risk & governance'], link: 'https://hackviser.com/verify?id=HV-CORE-BNCMS84D' },
+  { name: 'Introduction to Network Security', issuer: 'ITI Mahara-Tech', area: 'Network security', icon: ShieldCheck, topics: ['Threat landscape', 'Defense in depth', 'Access control', 'Secure protocols'], link: 'https://maharatech.gov.eg/mod/customcert/verify_certificate.php?code=Ls3UzVnnGG&qrcode=1' },
 ];
 
 const approach = [
@@ -1071,7 +1071,7 @@ function Certifications() {
         />
 
         <div className="pf-cert-grid">
-          {certifications.map(({ name, issuer, area, icon: Icon, topics }, index) => {
+          {certifications.map(({ name, issuer, area, icon: Icon, topics, link }, index) => {
             const expanded = open === name;
             return (
               <Reveal as="article" className={`pf-cert-card ${expanded ? 'is-open' : ''}`} delay={index * 40} key={name}>
@@ -1105,7 +1105,13 @@ function Certifications() {
                       </li>
                     ))}
                   </ul>
-                  <small>Verification available on request.</small>
+                  {link ? (
+                    <a className="pf-cert-verify" href={link} target="_blank" rel="noopener noreferrer">
+                      Verify certificate <ArrowUpRight size={13} />
+                    </a>
+                  ) : (
+                    <small>Verification available on request.</small>
+                  )}
                 </div>
               </Reveal>
             );
