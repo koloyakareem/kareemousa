@@ -63,7 +63,7 @@ const NAV_IDS = navItems.map((item) => item.id);
 
 const heroStats: { icon: LucideIcon; value: number; suffix: string; label: string }[] = [
   { icon: Target, value: 50, suffix: '+', label: 'PortSwigger labs' },
-  { icon: Award, value: 8, suffix: '', label: 'Certifications' },
+  { icon: Award, value: 6, suffix: '', label: 'Certifications' },
   { icon: ShieldCheck, value: 100, suffix: '%', label: 'Bypasses closed' },
 ];
 
@@ -112,14 +112,14 @@ const skills: {
     title: 'Active Directory attack paths',
     category: 'Active Directory',
     description: 'Chaining identity weaknesses until one credential becomes the domain.',
-    items: ['Kerberoasting & AS-REP', 'SMB relay & LLMNR poisoning', 'Pass-the-hash', 'BloodHound path mapping'],
+    items: ['Kerberoasting & AS-REP', 'SMB relay & LLMNR poisoning', 'Pass-the-hash', 'BloodHound path mapping', 'enum4linux · CrackMapExec · Mimikatz'],
     icon: Network,
   },
   {
     title: 'Network & infrastructure',
     category: 'Infrastructure',
     description: 'Enumerating exposed services, then proving how far an attacker can move.',
-    items: ['Nmap host & service discovery', 'Service exploitation', 'Linux & Windows privilege escalation', 'Post-exploitation'],
+    items: ['Nmap host & service discovery', 'Service exploitation', 'Linux & Windows privilege escalation', 'Post-exploitation', 'Password attacks (Hydra, Hashcat, John)'],
     icon: Server,
   },
   {
@@ -140,7 +140,7 @@ const skills: {
     title: 'Tooling & automation',
     category: 'Tooling',
     description: 'Using the right tool for the job — and scripting the boring parts safely.',
-    items: ['Burp Suite Professional', 'Metasploit & Impacket', 'Nmap, ffuf, SQLmap', 'Python & Bash'],
+    items: ['Burp Suite Professional', 'Metasploit · Impacket · CrackMapExec', 'Nmap · ffuf · Dirbuster · SQLmap', 'Hashcat · John the Ripper · Hydra', 'BloodHound · Mimikatz · Wireshark', 'Python & Bash automation'],
     icon: Terminal,
   },
 ];
@@ -152,19 +152,23 @@ const experience = [
     company: 'Digital Egypt Pioneers Initiative (DEPI)',
     location: 'Cairo, Egypt',
     points: [
-      'Perform practical engagements across network enumeration, web application attacks, privilege escalation, password attacks, and post-exploitation.',
-      'Architected a multi-domain Active Directory lab and achieved full domain compromise using BloodHound, CrackMapExec, Mimikatz, and Impacket.',
-      'Resolved 50+ PortSwigger labs with a 100% completion rate and documented findings with remediation recommendations.',
+      'Conducted hands-on work across infrastructure & security, vulnerability analysis, and penetration testing.',
+      'Used Metasploit, Nmap, Dirbuster, ffuf, John the Ripper, Hashcat, Hydra, Linpeas, Wireshark, and SQLmap for reconnaissance, enumeration, vulnerability discovery, and exploitation.',
+      'Performed engagements covering network enumeration, web application attacks, privilege escalation, password attacks, and post-exploitation, documenting findings and remediation recommendations.',
+      'Architected a multi-domain Active Directory lab and achieved full domain compromise with Kerberoasting, AS-REP Roasting, SMB relay, LLMNR, and pass-the-hash using BloodHound, enum4linux, CrackMapExec, Mimikatz, and Impacket.',
+      'Exploited injection, XSS, CSRF, and broken authentication across 50+ PortSwigger labs with Burp Suite Professional at a 100% resolution rate.',
+      'Automated reconnaissance, exploitation, and Active Directory attacks across network and web environments using custom Python and Bash scripts.',
     ],
   },
   {
     period: 'Spring 2026',
-    role: 'Graduation Project Lead',
+    role: 'Graduation Project — Security Testing',
     company: 'SmartShield IPS · Attack-testing framework',
     location: 'Ain Shams University',
     points: [
       'Built an attack-testing framework simulating XSS, authentication bypass, race conditions, resource exhaustion, adversarial AI, and OT-specific attacks.',
-      'Identified critical vulnerabilities across network and application layers, then worked with developers through GitHub until every bypass was closed.',
+      'Identified critical vulnerabilities across network and application layers and analyzed failure points in threat detection and evasion handling.',
+      'Worked with developers through GitHub to close 100% of identified bypasses and lower false-positive detections.',
     ],
   },
   {
@@ -190,6 +194,7 @@ type Project = {
   tags: string[];
   icon: LucideIcon;
   pillars: { title: string; text: string }[];
+  repo?: string;
   demo?: boolean;
 };
 
@@ -199,7 +204,7 @@ const projects: Project[] = [
     tag: 'Graduation project · Spring 2026',
     title: 'Testing the detector against the attacker.',
     description:
-      'Designed an attack-testing framework for the SmartShield intrusion prevention system, simulating XSS, authentication bypass, race conditions, resource exhaustion, adversarial AI, and OT-specific attacks across network and application layers.',
+      'Designed an attack-testing framework for the SmartShield intrusion prevention system, simulating XSS, authentication bypass, race conditions, resource exhaustion, adversarial AI, and OT-specific attacks across network and application layers — then worked with developers to close every bypass and lower false-positive detections.',
     result: '100%',
     resultLabel: 'identified bypasses closed',
     tags: ['IPS testing', 'Adversarial AI', 'OT security', 'Remediation'],
@@ -246,17 +251,33 @@ const projects: Project[] = [
       { title: 'Explain the fix', text: 'Write the finding so a developer can reproduce it and close it without guessing.' },
     ],
   },
+  {
+    number: '04',
+    tag: 'AI security automation · 2026',
+    title: 'TapToHunt — an autonomous AI bug bounty hunter.',
+    description:
+      'An AI-driven reconnaissance and vulnerability hunting framework that automates subdomain enumeration, live host detection, Nuclei scanning, and out-of-band testing through Burp Suite Pro, with a real-time FastAPI dashboard for orchestrating hunts.',
+    result: 'AI',
+    resultLabel: 'autonomous hunting workflow',
+    tags: ['Python', 'FastAPI', 'LLM agents', 'Burp Suite MCP', 'Nuclei'],
+    icon: Crosshair,
+    repo: 'https://github.com/koloyakareem/TTH',
+    pillars: [
+      { title: 'Automate recon', text: 'Chains subfinder and httpx to map subdomains and live hosts before exploitation begins.' },
+      { title: 'Orchestrate the hunt', text: 'An OpenCode + DeepSeek agent reads playbooks, runs terminal tools, and verifies findings autonomously.' },
+      { title: 'Test out-of-band', text: 'Generates Burp Collaborator payloads for blind SSRF, XXE, and SQLi through Burp Suite Pro MCP.' },
+      { title: 'Learn and report', text: 'Stores notes, requests, and responses locally to cut false positives and writes markdown reports from saved evidence.' },
+    ],
+  },
 ];
 
 const certifications: { name: string; issuer: string; area: string; icon: LucideIcon; topics: string[] }[] = [
-  { name: 'CCNA: Introduction to Networks', issuer: 'Cisco Networking Academy', area: 'Networking', icon: Network, topics: ['Routing & switching', 'VLANs and trunking', 'IPv4 & IPv6', 'ACLs & security'] },
-  { name: 'Practical Ethical Hacking', issuer: 'ITI Mahara-Tech', area: 'Offensive security', icon: Crosshair, topics: ['Reconnaissance', 'Exploitation', 'Post-exploitation', 'Web attacks'] },
-  { name: 'Introduction to Network Security', issuer: 'ITI Mahara-Tech', area: 'Network security', icon: ShieldCheck, topics: ['Threat landscape', 'Defense in depth', 'Access control', 'Secure protocols'] },
-  { name: 'Red Hat System Administration I', issuer: 'Red Hat', area: 'Linux administration', icon: Terminal, topics: ['Users & permissions', 'Services & systemd', 'Storage basics', 'Bash & automation'] },
-  { name: 'OWASP Top 10 (Web) 2021', issuer: 'ITI Mahara-Tech', area: 'Web security', icon: Lock, topics: ['Injection', 'Broken access control', 'XSS & CSRF', 'Security misconfiguration'] },
-  { name: 'Cybersecurity for Beginners', issuer: 'ITI Mahara-Tech', area: 'Cybersecurity foundation', icon: GraduationCap, topics: ['Network security', 'Cryptography basics', 'SOC fundamentals', 'Risk & governance'] },
-  { name: 'Microsoft Cybersecurity Bootcamp', issuer: 'Sprints x Microsoft', area: 'Cybersecurity bootcamp', icon: GraduationCap, topics: ['Security fundamentals', 'Cloud security', 'Threat detection', 'Incident response'] },
-  { name: 'eJPT v2', issuer: 'INE Security', area: 'Penetration testing', icon: ShieldCheck, topics: ['Host & network auditing', 'Web application attacks', 'Pivoting', 'Reporting'] },
+  { name: 'Cisco Certified Network Associate (CCNA) v1.1 200-301', issuer: 'Cisco', area: 'Networking', icon: Network, topics: ['Routing & switching', 'VLANs and trunking', 'IPv4 & IPv6', 'ACLs & security'] },
+  { name: 'Practical Ethical Hacking (PEH)', issuer: 'ITI Mahara-Tech', area: 'Offensive security', icon: Crosshair, topics: ['Reconnaissance', 'Exploitation', 'Post-exploitation', 'Web attacks'] },
+  { name: 'Red Hat Linux System Administration I', issuer: 'Red Hat', area: 'Linux administration', icon: Terminal, topics: ['Users & permissions', 'Services & systemd', 'Storage basics', 'Bash & automation'] },
+  { name: 'eLearnSecurity Junior Penetration Tester (eJPT v2)', issuer: 'INE Security', area: 'Penetration testing', icon: ShieldCheck, topics: ['Host & network auditing', 'Web application attacks', 'Pivoting', 'Reporting'] },
+  { name: 'Cybersecurity Path Completion', issuer: 'ITI Mahara-Tech', area: 'Cybersecurity foundation', icon: GraduationCap, topics: ['Network security', 'Cryptography basics', 'SOC fundamentals', 'Risk & governance'] },
+  { name: 'OWASP Top 10 (Web)', issuer: 'ITI Mahara-Tech', area: 'Web security', icon: Lock, topics: ['Injection', 'Broken access control', 'XSS & CSRF', 'Security misconfiguration'] },
 ];
 
 const approach = [
@@ -501,8 +522,9 @@ function Hero() {
             </p>
             <p className="pf-hero-lede">
               I test web applications, networks, and Active Directory environments — then turn the
-              findings into fixes teams can actually ship. Currently interning at the Digital Egypt
-              Pioneers Initiative and graduating in computer &amp; systems engineering.
+              findings into fixes teams can actually ship. Computer &amp; systems engineering graduate
+              with a growing interest in machine learning and AI, currently interning at the Digital
+              Egypt Pioneers Initiative.
             </p>
           </Reveal>
 
@@ -590,7 +612,7 @@ function Hero() {
 function About() {
   const facts: { label: string; value: string; icon: LucideIcon }[] = [
     { label: 'Currently', value: 'Cybersecurity Intern at DEPI', icon: Briefcase },
-    { label: 'Education', value: 'B.Sc. Computer & Systems Engineering', icon: GraduationCap },
+    { label: 'Education', value: 'B.Sc. Electrical Engineering · Computer & Systems', icon: GraduationCap },
     { label: 'Focus', value: 'Web apps · AD · Infrastructure', icon: Target },
     { label: 'Based in', value: 'Cairo, Egypt · remote-friendly', icon: MapPin },
   ];
@@ -615,10 +637,11 @@ function About() {
             />
             <div className="pf-about-copy">
               <p>
-                I recently completed a B.Sc. in Electrical Engineering, Computer &amp; Systems at Ain
-                Shams University, and I am currently a Cybersecurity Intern at the Digital Egypt
-                Pioneers Initiative. My work covers the full testing loop — reconnaissance,
-                exploitation, post-exploitation, and reporting.
+                I hold a B.Sc. in Electrical Engineering, Computer &amp; Systems from Ain Shams
+                University, and I am currently a Cybersecurity Intern at the Digital Egypt Pioneers
+                Initiative. My work covers the full testing loop — reconnaissance, exploitation,
+                post-exploitation, and reporting. I am also interested in machine learning and AI,
+                and how they change both attack and defence.
               </p>
               <p>
                 I document as I test. A finding is only useful when another engineer can reproduce
@@ -658,9 +681,9 @@ function About() {
                 <GraduationCap size={20} />
               </span>
               <div>
-                <small>B.Sc. Electrical Engineering</small>
-                <strong>Computer &amp; Systems — Ain Shams University</strong>
-                <span>Faculty of Engineering · Graduated Jun 2026</span>
+                <small>B.Sc. Electrical Engineering · Computer &amp; Systems Major</small>
+                <strong>Faculty of Engineering — Ain Shams University</strong>
+                <span>Graduated Jun 2026</span>
               </div>
             </div>
 
@@ -957,7 +980,7 @@ function Projects() {
           eyebrow="Selected work"
           icon={Layers}
           title="Proof, not theatre."
-          lede="Three examples of how I approach a target: enumerate deeply, prove the finding, and leave the team with a clear remediation path."
+          lede="Four examples of how I approach a target: enumerate deeply, prove the finding, and leave the team with a clear remediation path."
         />
 
         <div className="pf-project-list">
@@ -1002,12 +1025,19 @@ function Projects() {
                     <span key={tag}>{tag}</span>
                   ))}
                 </div>
-                <a
-                  className="text-link"
-                  href={`mailto:${EMAIL}?subject=${encodeURIComponent(`${project.title} — case study request`)}`}
-                >
-                  Request the full case study <ArrowUpRight size={13} />
-                </a>
+                <div className="pf-project-links">
+                  {project.repo ? (
+                    <a className="text-link" href={project.repo} target="_blank" rel="noopener">
+                      View repository <ArrowUpRight size={13} />
+                    </a>
+                  ) : null}
+                  <a
+                    className="text-link"
+                    href={`mailto:${EMAIL}?subject=${encodeURIComponent(`${project.title} — case study request`)}`}
+                  >
+                    Request the full case study <ArrowUpRight size={13} />
+                  </a>
+                </div>
               </div>
             </Reveal>
           ))}
