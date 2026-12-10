@@ -290,7 +290,14 @@ function SocialLinks({ className = '' }: { className?: string }) {
       <a href={GITHUB} target="_blank" rel="noopener" aria-label="GitHub">
         <Github size={17} />
       </a>
-      <a href={TRYHACKME} target="_blank" rel="noopener" aria-label="TryHackMe" className="pf-social-text">
+      <a
+        href={TRYHACKME}
+        target="_blank"
+        rel="noopener"
+        aria-label="TryHackMe — koloyakareem17"
+        title="TryHackMe — koloyakareem17"
+        className="pf-social-text"
+      >
         THM
       </a>
       <a href={`mailto:${EMAIL}`} aria-label="Email">
@@ -1310,6 +1317,9 @@ function Footer() {
           </a>
           <a href="tel:+201124316703">
             <Phone size={13} /> {PHONE}
+          </a>
+          <a href={TRYHACKME} target="_blank" rel="noopener">
+            <Radar size={13} /> TryHackMe · koloyakareem17
           </a>
           <span className="pf-footer-loc">
             <MapPin size={13} /> Cairo, Egypt
