@@ -61,4 +61,14 @@ export const certificateFiles: CertificateFile[] = [
     issuer: 'INE Security',
     selfStudy: true,
   },
+  {
+    name: 'Cisco Certified Cybersecurity Associate (CyberOps)',
+    issuer: 'Cisco',
+    selfStudy: true,
+  },
+  {
+    name: 'Cybersecurity Path Completion',
+    issuer: 'ITI Mahara-Tech',
+    selfStudy: true,
+  },
 ];
