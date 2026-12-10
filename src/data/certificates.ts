@@ -56,19 +56,4 @@ export const certificateFiles: CertificateFile[] = [
     pdf: 'certifications-pdfs/microsoft-cybersecurity-bootcamp.pdf',
     thumb: 'certifications-pdfs/thumbs/microsoft-cybersecurity-bootcamp.webp',
   },
-  {
-    name: 'eJPT v2',
-    issuer: 'INE Security',
-    selfStudy: true,
-  },
-  {
-    name: 'Cisco Certified Cybersecurity Associate (CyberOps)',
-    issuer: 'Cisco',
-    selfStudy: true,
-  },
-  {
-    name: 'Cybersecurity Path Completion',
-    issuer: 'ITI Mahara-Tech',
-    selfStudy: true,
-  },
 ];

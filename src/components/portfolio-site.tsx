@@ -61,7 +61,7 @@ const NAV_IDS = navItems.map((item) => item.id);
 
 const heroStats: { icon: LucideIcon; value: number; suffix: string; label: string }[] = [
   { icon: Target, value: 23, suffix: '', label: 'MITRE ATT&CK rules' },
-  { icon: Award, value: 10, suffix: '', label: 'Courses & certs' },
+  { icon: Award, value: 11, suffix: '', label: 'Courses & certs' },
   { icon: ShieldCheck, value: 100, suffix: '%', label: 'Bypasses closed' },
 ];
 
@@ -196,6 +196,7 @@ const projects: Project[] = [
     resultLabel: 'MITRE ATT&CK rules',
     tags: ['Python', 'MITRE ATT&CK', 'Docker', 'pytest'],
     icon: ShieldCheck,
+    repo: 'https://github.com/koloyakareem/VM-Threat-Hunting-Dashboard',
     pillars: [
       { title: 'Log ingestion & detection', text: 'Parsed 9 Linux log sources and applied 23 MITRE ATT&CK rules to detect brute force, persistence, and defense evasion.' },
       { title: 'Triage & reporting', text: 'Built an allowlisting engine (admins, RFC1918) with temporal severity logic to suppress false positives, outputting JSON/Navigator exports for SIEM integration.' },
@@ -249,6 +250,7 @@ const projects: Project[] = [
     resultLabel: 'identified bypasses closed',
     tags: ['IPS testing', 'Adversarial AI', 'OT security', 'Remediation'],
     icon: ShieldCheck,
+    repo: 'https://github.com/7ksha/Smart-Shield_GP',
     pillars: [
       { title: 'Model the threats', text: 'Mapped the attack surface and defined adversarial scenarios across web, network, and OT layers.' },
       { title: 'Break the detector', text: 'Built reproducible bypasses for XSS, auth, race conditions, and resource-exhaustion defenses.' },
@@ -265,6 +267,7 @@ const certifications: { name: string; issuer: string; area: string; icon: Lucide
   { name: 'Red Hat Linux System Administration I', issuer: 'Red Hat', area: 'Linux administration', icon: Terminal, topics: ['Users & permissions', 'Services & systemd', 'Storage basics', 'Bash & automation'] },
   { name: 'eLearnSecurity Junior Penetration Tester (eJPT v2)', issuer: 'INE Security', area: 'Penetration testing', icon: ShieldCheck, topics: ['Host & network auditing', 'Web application attacks', 'Pivoting', 'Reporting'] },
   { name: 'Cisco Certified Cybersecurity Associate (CyberOps)', issuer: 'Cisco', area: 'Security operations', icon: ShieldCheck, topics: ['SOC operations', 'Threat detection', 'Incident response', 'Network security'] },
+  { name: 'Security Operations Center 101 (SOC 101)', issuer: 'TCM Academy', area: 'Security operations', icon: ShieldCheck, topics: ['SOC fundamentals', 'Triage & escalation', 'Detection & monitoring', 'Incident response'] },
   { name: 'OWASP Top 10 (Web)', issuer: 'ITI Mahara-Tech', area: 'Web security', icon: Lock, topics: ['Injection', 'Broken access control', 'XSS & CSRF', 'Security misconfiguration'] },
   { name: 'Cybersecurity Path Completion', issuer: 'ITI Mahara-Tech', area: 'Cybersecurity foundation', icon: GraduationCap, topics: ['Network security', 'Cryptography basics', 'SOC fundamentals', 'Risk & governance'] },
   { name: 'Cybersecurity for Beginners', issuer: 'ITI Mahara-Tech', area: 'Cybersecurity foundation', icon: GraduationCap, topics: ['Network security', 'Cryptography basics', 'SOC fundamentals', 'Risk & governance'] },
@@ -406,7 +409,6 @@ function SiteNav({ active }: { active: string }) {
     <header className={`pf-nav ${scrolled || open ? 'is-scrolled' : ''}`}>
       <div className="pf-nav-inner">
         <a className="pf-brand" href="#home" onClick={() => setOpen(false)} aria-label="Kareem Mousa Mahmoud — home">
-          <span className="pf-brand-mark">KM</span>
           <span className="pf-brand-copy">
             <strong>Kareem Mousa</strong>
             <small>Security analyst</small>
