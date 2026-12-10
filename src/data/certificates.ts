@@ -13,7 +13,7 @@ export const certificateFiles: CertificateFile[] = [
     pdf: 'certifications-pdfs/ccna-introduction-to-networks.pdf',
   },
   {
-    name: 'Ethical Hacking',
+    name: 'Practical Ethical Hacking',
     issuer: 'ITI Mahara-Tech',
     selfStudy: true,
     pdf: 'certifications-pdfs/ethical-hacking.pdf',
@@ -26,7 +26,7 @@ export const certificateFiles: CertificateFile[] = [
   },
   {
     name: 'Red Hat System Administration I',
-    issuer: 'ITI Mahara-Tech',
+    issuer: 'Red Hat',
     selfStudy: true,
     pdf: 'certifications-pdfs/red-hat-system-administration-i.pdf',
   },
