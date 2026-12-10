@@ -43,7 +43,7 @@ export function BlogPostPage({ slug }: BlogPostPageProps) {
             <span className="brand-mark">KM</span>
             <span className="brand-copy">
               <strong>Kareem Mousa Mahmoud</strong>
-              <small>Penetration Tester</small>
+              <small>Security Analyst</small>
             </span>
           </a>
           <div className="article-topbar-actions">

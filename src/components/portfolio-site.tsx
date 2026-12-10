@@ -11,12 +11,10 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
-  ClipboardCheck,
   Copy,
   Crosshair,
   Download,
   Github,
-  Globe2,
   GraduationCap,
   Layers,
   Linkedin,
@@ -62,35 +60,35 @@ const navItems = [
 const NAV_IDS = navItems.map((item) => item.id);
 
 const heroStats: { icon: LucideIcon; value: number; suffix: string; label: string }[] = [
-  { icon: Target, value: 50, suffix: '+', label: 'PortSwigger labs' },
-  { icon: Award, value: 6, suffix: '', label: 'Certifications' },
+  { icon: Target, value: 23, suffix: '', label: 'MITRE ATT&CK rules' },
+  { icon: Award, value: 7, suffix: '', label: 'Courses & certs' },
   { icon: ShieldCheck, value: 100, suffix: '%', label: 'Bypasses closed' },
 ];
 
 const focusAreas: { title: string; description: string; icon: LucideIcon }[] = [
   {
-    title: 'Web application security',
+    title: 'Security operations & threat hunting',
     description:
-      'Injection, XSS, CSRF, broken authentication, race conditions, and access-control flaws tested with Burp Suite Professional and documented with reproducible evidence.',
+      'Tier 1/2 SOC triage in FortiSIEM and FortiAnalyzer, proactive hunts with MITRE ATT&CK and the Cyber Kill Chain, and custom Sigma detection rules.',
+    icon: ShieldCheck,
+  },
+  {
+    title: 'Offensive security & web exploitation',
+    description:
+      'Penetration testing and vulnerability assessment across OWASP Top 10 issues — SQLi, XSS, SSRF, IDOR — with Burp Suite Pro, Nmap, and out-of-band testing.',
     icon: Bug,
   },
   {
-    title: 'Active Directory security',
+    title: 'Active Directory & infrastructure',
     description:
-      'Kerberoasting, AS-REP Roasting, SMB relay, LLMNR poisoning, and pass-the-hash in a multi-domain lab built end to end.',
+      'VMware ESXi and pfSense lab environments, Windows domain services, and attack-path discovery with BloodHound, Impacket, Mimikatz, and enum4linux.',
     icon: Network,
   },
   {
-    title: 'Infrastructure & network security',
+    title: 'AI & security automation',
     description:
-      'Reconnaissance, enumeration, exploitation, privilege escalation, and post-exploitation across realistic network targets.',
-    icon: Server,
-  },
-  {
-    title: 'Reporting & remediation',
-    description:
-      'Clear impact, prioritized fixes, and technical reports written for developers and system owners — not just for the file.',
-    icon: ClipboardCheck,
+      'Python, FastAPI, and multi-agent AI frameworks that automate reconnaissance, exploitation, evidence collection, and reporting.',
+    icon: Terminal,
   },
 ];
 
@@ -102,84 +100,73 @@ const skills: {
   icon: LucideIcon;
 }[] = [
   {
-    title: 'Web application security',
-    category: 'Offensive',
-    description: 'Finding the path from a user-controlled input to real business impact.',
-    items: ['SQL injection & XSS', 'Authentication & access control', 'Race conditions', 'Business-logic flaws'],
+    title: 'Defensive security & SOC',
+    category: 'Blue team',
+    description: 'Detecting, hunting, and responding before an intrusion becomes a breach.',
+    items: ['Threat hunting & SOC triage', 'Incident response & forensics', 'MITRE ATT&CK & Cyber Kill Chain', 'Sigma rules & log analysis', 'CALDERA adversary emulation'],
+    icon: ShieldCheck,
+  },
+  {
+    title: 'Offensive security',
+    category: 'Red team',
+    description: 'Proving how far an attacker can get — and documenting the path.',
+    items: ['Penetration testing & assessment', 'OWASP Top 10', 'Web exploitation (SQLi, XSS, SSRF, IDOR)', 'Out-of-band (OOB) testing', 'Burp Suite Pro · Nmap · Metasploit'],
     icon: Bug,
   },
   {
-    title: 'Active Directory attack paths',
-    category: 'Active Directory',
-    description: 'Chaining identity weaknesses until one credential becomes the domain.',
-    items: ['Kerberoasting & AS-REP', 'SMB relay & LLMNR poisoning', 'Pass-the-hash', 'BloodHound path mapping', 'enum4linux · CrackMapExec · Mimikatz'],
+    title: 'Active Directory & infrastructure',
+    category: 'Infrastructure',
+    description: 'Building and breaking the enterprise environments attackers target.',
+    items: ['VMware ESXi & virtual labs', 'Active Directory & Windows domains', 'pfSense firewall', 'BloodHound · Impacket · Mimikatz', 'enum4linux'],
     icon: Network,
   },
   {
-    title: 'Network & infrastructure',
-    category: 'Infrastructure',
-    description: 'Enumerating exposed services, then proving how far an attacker can move.',
-    items: ['Nmap host & service discovery', 'Service exploitation', 'Linux & Windows privilege escalation', 'Post-exploitation', 'Password attacks (Hydra, Hashcat, John)'],
-    icon: Server,
-  },
-  {
-    title: 'Reconnaissance & OSINT',
-    category: 'Offensive',
-    description: 'Mapping the parts of the target the organization forgot it owned.',
-    items: ['Subdomain & vhost enumeration', 'Content discovery', 'DNS reconnaissance', 'Exploit research'],
+    title: 'SIEM & monitoring',
+    category: 'Monitoring',
+    description: 'Centralised detection with the logs and telemetry that actually matter.',
+    items: ['FortiSIEM & FortiAnalyzer', 'Cisco CyberOps', 'ELK/HELK stack', 'Sysmon & Winlogbeat', 'Log aggregation'],
     icon: Radar,
   },
   {
-    title: 'Reporting & remediation',
-    category: 'Professional',
-    description: 'Turning technical findings into decisions a delivery team can act on.',
-    items: ['Clear impact statements', 'Prioritized remediation', 'Developer-friendly reproduction', 'Retest & verification'],
-    icon: ClipboardCheck,
+    title: 'Networking & systems',
+    category: 'Systems',
+    description: 'The fundamentals underneath every attack and every defense.',
+    items: ['TCP/IP & OSI model', 'DNS · DHCP · ARP · NAT', 'VLANs · routing & switching', 'Linux (Kali, Red Hat) & Windows Server', 'Network troubleshooting'],
+    icon: Server,
   },
   {
-    title: 'Tooling & automation',
-    category: 'Tooling',
-    description: 'Using the right tool for the job — and scripting the boring parts safely.',
-    items: ['Burp Suite Professional', 'Metasploit · Impacket · CrackMapExec', 'Nmap · ffuf · Dirbuster · SQLmap', 'Hashcat · John the Ripper · Hydra', 'BloodHound · Mimikatz · Wireshark', 'Python & Bash automation'],
+    title: 'Scripting & automation',
+    category: 'Automation',
+    description: 'Automating the repetitive work so attention goes to the real signal.',
+    items: ['Python', 'Bash & PowerShell', 'FastAPI', 'SQLite', 'Git & GitHub · Docker'],
     icon: Terminal,
   },
 ];
 
 const experience = [
   {
-    period: 'Jun 2026 — Present',
-    role: 'Cybersecurity Intern',
+    period: 'Dec 2026 — Present',
+    role: 'SecOps: Threat Hunting & Incident Response',
+    company: 'National Telecommunication Institute (NTI)',
+    location: 'Cairo, Egypt',
+    points: [
+      'Triaged live network events using FortiSIEM and FortiAnalyzer, applying Cisco CyberOps frameworks to identify malicious activity and reduce false positives.',
+      'Executed proactive hunts using MITRE ATT&CK and the Cyber Kill Chain, deployed CALDERA agents, and wrote custom Sigma rules for detection engineering.',
+      'Built a multi-VM enterprise lab on VMware ESXi with a Domain Controller and pfSense, deploying Sysmon, Winlogbeat, and ELK/HELK for centralized log aggregation.',
+      'Executed the full incident-response lifecycle — evidence preservation, forensics, and remediation — and wrote Python, PowerShell, and Bash scripts to automate log parsing and SOC workflows.',
+    ],
+  },
+  {
+    period: 'Jun 2026 — Dec 2026',
+    role: 'Vulnerability Analyst & Penetration Tester',
     company: 'Digital Egypt Pioneers Initiative (DEPI)',
     location: 'Cairo, Egypt',
     points: [
-      'Conducted hands-on work across infrastructure & security, vulnerability analysis, and penetration testing.',
-      'Used Metasploit, Nmap, Dirbuster, ffuf, John the Ripper, Hashcat, Hydra, Linpeas, Wireshark, and SQLmap for reconnaissance, enumeration, vulnerability discovery, and exploitation.',
-      'Performed engagements covering network enumeration, web application attacks, privilege escalation, password attacks, and post-exploitation, documenting findings and remediation recommendations.',
-      'Architected a multi-domain Active Directory lab and achieved full domain compromise with Kerberoasting, AS-REP Roasting, SMB relay, LLMNR, and pass-the-hash using BloodHound, enum4linux, CrackMapExec, Mimikatz, and Impacket.',
-      'Exploited injection, XSS, CSRF, and broken authentication across 50+ PortSwigger labs with Burp Suite Professional at a 100% resolution rate.',
-      'Automated reconnaissance, exploitation, and Active Directory attacks across network and web environments using custom Python and Bash scripts.',
-    ],
-  },
-  {
-    period: 'Spring 2026',
-    role: 'Graduation Project — Security Testing',
-    company: 'SmartShield IPS · Attack-testing framework',
-    location: 'Ain Shams University',
-    points: [
-      'Built an attack-testing framework simulating XSS, authentication bypass, race conditions, resource exhaustion, adversarial AI, and OT-specific attacks.',
-      'Identified critical vulnerabilities across network and application layers and analyzed failure points in threat detection and evasion handling.',
-      'Worked with developers through GitHub to close 100% of identified bypasses and lower false-positive detections.',
-    ],
-  },
-  {
-    period: '2025 — 2026',
-    role: 'Independent Security Practice',
-    company: 'PortSwigger Academy · TryHackMe · Home lab',
-    location: 'Self-directed',
-    points: [
-      'Completed 50+ PortSwigger labs across injection, XSS, CSRF, authentication, access control, and race conditions.',
-      'Built and attacked a multi-domain Active Directory environment, then documented each attack path and its remediation.',
-      'Published practical write-ups for the commands, tooling, and reasoning behind each engagement.',
+      'Gained hands-on experience in IT infrastructure, Linux, networking, vulnerability analysis, and penetration testing.',
+      'Configured Linux VMs and VMware lab environments, applying TCP/IP, DNS, DHCP, and routing fundamentals to troubleshoot system and network connectivity.',
+      'Built and managed a multi-domain Active Directory environment covering Windows authentication, domain users, and network services.',
+      'Used Wireshark, Nmap, and Linux troubleshooting tools to analyze network and system behavior and investigate security issues.',
+      'Authored technical reports detailing vulnerabilities, troubleshooting results, and remediation recommendations.',
     ],
   },
 ];
@@ -201,6 +188,59 @@ type Project = {
 const projects: Project[] = [
   {
     number: '01',
+    tag: 'Threat hunting · Dec 2026',
+    title: 'Hunting threats across a Linux fleet, automated.',
+    description:
+      'Engineered a concurrent SSH telemetry framework that automates threat hunting and incident triage across Linux fleets, parsing nine log sources and applying MITRE ATT&CK rules to surface brute force, persistence, and defense evasion.',
+    result: '23',
+    resultLabel: 'MITRE ATT&CK rules',
+    tags: ['Python', 'MITRE ATT&CK', 'Docker', 'pytest'],
+    icon: ShieldCheck,
+    pillars: [
+      { title: 'Log ingestion & detection', text: 'Parsed 9 Linux log sources and applied 23 MITRE ATT&CK rules to detect brute force, persistence, and defense evasion.' },
+      { title: 'Triage & reporting', text: 'Built an allowlisting engine (admins, RFC1918) with temporal severity logic to suppress false positives, outputting JSON/Navigator exports for SIEM integration.' },
+      { title: 'Validation', text: 'Proved reliability with a 105-test pytest suite and a Docker lab simulating an end-to-end adversary kill chain.' },
+      { title: 'Concurrent collection', text: 'Collected telemetry over SSH in parallel so a single run can cover a fleet instead of one host at a time.' },
+    ],
+  },
+  {
+    number: '02',
+    tag: 'AI security automation · Nov 2026',
+    title: 'TapToHunt — an autonomous AI bug bounty hunter.',
+    description:
+      'A full-stack offensive-security framework orchestrating multi-agent AI to automate target reconnaissance, vulnerability exploitation, and evidence reporting, with a FastAPI command-and-control dashboard.',
+    result: '20+',
+    resultLabel: 'attack playbooks',
+    tags: ['Multi-agent AI', 'Burp Suite MCP', 'FastAPI', 'SQLite'],
+    icon: Crosshair,
+    repo: 'https://github.com/koloyakareem/TTH',
+    demo: true,
+    pillars: [
+      { title: 'Autonomous exploitation', text: 'Architected a multi-agent OpenCode runtime where an orchestrator delegates to 5 specialized sub-agents (OSINT, JS analysis, WAF-fuzzing, auth mapping) driven by 20+ attack playbooks.' },
+      { title: 'Weaponized integration', text: 'Integrated Burp Suite Pro (MCP) for AI-driven out-of-band exploitation (blind SQLi, SSRF, XXE) and built a boot-time scope-lock to authorize targets safely.' },
+      { title: 'Live C2 dashboard', text: 'Built a FastAPI command-and-control dashboard that proxies hunts as managed background jobs with real-time log streaming and automated evidence ingestion into a SQLite learning engine.' },
+      { title: 'Learn continuously', text: 'Fed findings and evidence back into the learning engine to reduce false positives and sharpen the next hunt.' },
+    ],
+  },
+  {
+    number: '03',
+    tag: 'Active Directory security · Sep 2026',
+    title: 'A lab built to teach the domain where it breaks.',
+    description:
+      'Architected a multi-domain Active Directory environment on virtual machines to simulate a Windows enterprise network, then tested configuration weaknesses and attack paths with BloodHound, Impacket, Mimikatz, and enum4linux.',
+    result: 'Full',
+    resultLabel: 'domain attack paths mapped',
+    tags: ['VMware', 'Active Directory', 'BloodHound', 'Impacket'],
+    icon: Network,
+    pillars: [
+      { title: 'Build the range', text: 'Configured domain systems, users, authentication, networking, and security in a controlled VMware environment.' },
+      { title: 'Test the domain', text: 'Performed security testing with BloodHound, Impacket, Mimikatz, and enum4linux to identify configuration weaknesses.' },
+      { title: 'Map attack paths', text: 'Traced how identity and configuration weaknesses chain into domain-wide attack paths.' },
+      { title: 'Keep it running', text: 'Troubleshot Windows, network, and domain issues while building and maintaining the lab.' },
+    ],
+  },
+  {
+    number: '04',
     tag: 'Graduation project · Spring 2026',
     title: 'Testing the detector against the attacker.',
     description:
@@ -216,59 +256,6 @@ const projects: Project[] = [
       { title: 'Verify the fix', text: 'Retested each bypass and tracked closure until 100% of identified issues were resolved.' },
     ],
   },
-  {
-    number: '02',
-    tag: 'Active Directory security · 2026',
-    title: 'A lab built to teach the domain where it breaks.',
-    description:
-      'Architected a multi-domain Active Directory lab to execute Kerberoasting, AS-REP Roasting, pass-the-hash, SMB relay, and LLMNR attacks using BloodHound, Mimikatz, and Impacket — then documented the remediation path for every step.',
-    result: 'Full',
-    resultLabel: 'domain compromise verified',
-    tags: ['BloodHound', 'Impacket', 'Mimikatz', 'Kerberos'],
-    icon: Network,
-    pillars: [
-      { title: 'Build the range', text: 'Stood up a multi-domain forest with realistic users, service accounts, and trust relationships.' },
-      { title: 'Gather identities', text: 'Used LLMNR poisoning and SMB relay to capture credentials without touching production.' },
-      { title: 'Move laterally', text: 'Chained pass-the-hash, Kerberoasting, and delegated access to reach the domain controller.' },
-      { title: 'Document the path', text: 'Wrote the full attack path with BloodHound evidence and the controls that would break it.' },
-    ],
-  },
-  {
-    number: '03',
-    tag: 'Web application security · 2026',
-    title: 'Breaking the path from input to impact.',
-    description:
-      'A focused web-security practice across 50+ PortSwigger labs, covering injection, XSS, CSRF, broken authentication, race conditions, and access-control weaknesses with Burp Suite Professional.',
-    result: '50+',
-    resultLabel: 'labs completed',
-    tags: ['Burp Suite Pro', 'OWASP Top 10', 'Injection', 'Access control'],
-    icon: Globe2,
-    demo: true,
-    pillars: [
-      { title: 'Enumerate', text: 'Profile every reachable service, endpoint, and parameter before choosing an attack path.' },
-      { title: 'Exploit', text: 'Reproduce the flaw with the smallest reliable payload and capture the evidence that matters.' },
-      { title: 'Chain impact', text: 'Connect individual findings into a realistic attack path an actual adversary would use.' },
-      { title: 'Explain the fix', text: 'Write the finding so a developer can reproduce it and close it without guessing.' },
-    ],
-  },
-  {
-    number: '04',
-    tag: 'AI security automation · 2026',
-    title: 'TapToHunt — an autonomous AI bug bounty hunter.',
-    description:
-      'An AI-driven reconnaissance and vulnerability hunting framework that automates subdomain enumeration, live host detection, Nuclei scanning, and out-of-band testing through Burp Suite Pro, with a real-time FastAPI dashboard for orchestrating hunts.',
-    result: 'AI',
-    resultLabel: 'autonomous hunting workflow',
-    tags: ['Python', 'FastAPI', 'LLM agents', 'Burp Suite MCP', 'Nuclei'],
-    icon: Crosshair,
-    repo: 'https://github.com/koloyakareem/TTH',
-    pillars: [
-      { title: 'Automate recon', text: 'Chains subfinder and httpx to map subdomains and live hosts before exploitation begins.' },
-      { title: 'Orchestrate the hunt', text: 'An OpenCode + DeepSeek agent reads playbooks, runs terminal tools, and verifies findings autonomously.' },
-      { title: 'Test out-of-band', text: 'Generates Burp Collaborator payloads for blind SSRF, XXE, and SQLi through Burp Suite Pro MCP.' },
-      { title: 'Learn and report', text: 'Stores notes, requests, and responses locally to cut false positives and writes markdown reports from saved evidence.' },
-    ],
-  },
 ];
 
 const certifications: { name: string; issuer: string; area: string; icon: LucideIcon; topics: string[] }[] = [
@@ -276,6 +263,7 @@ const certifications: { name: string; issuer: string; area: string; icon: Lucide
   { name: 'Practical Ethical Hacking (PEH)', issuer: 'ITI Mahara-Tech', area: 'Offensive security', icon: Crosshair, topics: ['Reconnaissance', 'Exploitation', 'Post-exploitation', 'Web attacks'] },
   { name: 'Red Hat Linux System Administration I', issuer: 'Red Hat', area: 'Linux administration', icon: Terminal, topics: ['Users & permissions', 'Services & systemd', 'Storage basics', 'Bash & automation'] },
   { name: 'eLearnSecurity Junior Penetration Tester (eJPT v2)', issuer: 'INE Security', area: 'Penetration testing', icon: ShieldCheck, topics: ['Host & network auditing', 'Web application attacks', 'Pivoting', 'Reporting'] },
+  { name: 'Cisco Certified Cybersecurity Associate (CyberOps)', issuer: 'Cisco', area: 'Security operations', icon: ShieldCheck, topics: ['SOC operations', 'Threat detection', 'Incident response', 'Network security'] },
   { name: 'Cybersecurity Path Completion', issuer: 'ITI Mahara-Tech', area: 'Cybersecurity foundation', icon: GraduationCap, topics: ['Network security', 'Cryptography basics', 'SOC fundamentals', 'Risk & governance'] },
   { name: 'OWASP Top 10 (Web)', issuer: 'ITI Mahara-Tech', area: 'Web security', icon: Lock, topics: ['Injection', 'Broken access control', 'XSS & CSRF', 'Security misconfiguration'] },
 ];
@@ -418,7 +406,7 @@ function SiteNav({ active }: { active: string }) {
           <span className="pf-brand-mark">KM</span>
           <span className="pf-brand-copy">
             <strong>Kareem Mousa</strong>
-            <small>Penetration tester</small>
+            <small>Security analyst</small>
           </span>
         </a>
 
@@ -518,13 +506,12 @@ function Hero() {
 
           <Reveal delay={140}>
             <p className="pf-hero-sub">
-              Penetration tester <span>·</span> Security engineer
+              Security analyst <span>·</span> Penetration tester
             </p>
             <p className="pf-hero-lede">
-              I test web applications, networks, and Active Directory environments — then turn the
-              findings into fixes teams can actually ship. Computer &amp; systems engineering graduate
-              with a growing interest in machine learning and AI, currently interning at the Digital
-              Egypt Pioneers Initiative.
+              I work across both sides of security — blue-team detection with SIEM, threat hunting,
+              and incident response, and red-team exploitation of web apps, networks, and Active
+              Directory — then automate the repetitive parts with Python and AI.
             </p>
           </Reveal>
 
@@ -536,7 +523,7 @@ function Hero() {
               <GraduationCap size={13} /> Ain Shams University
             </span>
             <span>
-              <ShieldCheck size={13} /> eJPT v2 · CCNA
+              <ShieldCheck size={13} /> CCNA · eJPT · CyberOps
             </span>
           </Reveal>
 
@@ -595,8 +582,8 @@ function Hero() {
                 <Zap size={15} />
               </span>
               <span>
-                <strong>50+ labs</strong>
-                <small>PortSwigger</small>
+                <strong>23 rules</strong>
+                <small>MITRE ATT&amp;CK</small>
               </span>
             </div>
             <div className="pf-float-badge">
@@ -611,9 +598,9 @@ function Hero() {
 
 function About() {
   const facts: { label: string; value: string; icon: LucideIcon }[] = [
-    { label: 'Currently', value: 'Cybersecurity Intern at DEPI', icon: Briefcase },
+    { label: 'Currently', value: 'SecOps Intern at NTI', icon: Briefcase },
     { label: 'Education', value: 'B.Sc. Electrical Engineering · Computer & Systems', icon: GraduationCap },
-    { label: 'Focus', value: 'Web apps · AD · Infrastructure', icon: Target },
+    { label: 'Focus', value: 'SOC · Red team · AI automation', icon: Target },
     { label: 'Based in', value: 'Cairo, Egypt · remote-friendly', icon: MapPin },
   ];
 
@@ -633,15 +620,16 @@ function About() {
                   done properly.
                 </>
               }
-              lede="I am a penetration tester focused on web applications, infrastructure, and Active Directory. I care about the part that comes after the exploit: proving the impact and helping the team close the gap."
+              lede="I am a security analyst working across defensive and offensive security — threat hunting and incident response on one side, penetration testing on the other — with a focus on AI-driven automation."
             />
             <div className="pf-about-copy">
               <p>
                 I hold a B.Sc. in Electrical Engineering, Computer &amp; Systems from Ain Shams
-                University, and I am currently a Cybersecurity Intern at the Digital Egypt Pioneers
-                Initiative. My work covers the full testing loop — reconnaissance, exploitation,
-                post-exploitation, and reporting. I am also interested in machine learning and AI,
-                and how they change both attack and defence.
+                University, and I am currently in the SecOps: Threat Hunting &amp; Incident Response
+                program at the National Telecommunication Institute. My background spans SOC
+                operations, infrastructure security, and penetration testing, and I enjoy building
+                Python-based automation — including AI-driven bug-bounty and threat-hunting
+                frameworks — to accelerate discovery and triage.
               </p>
               <p>
                 I document as I test. A finding is only useful when another engineer can reproduce
@@ -692,7 +680,7 @@ function About() {
                 <span className="pf-pulse" aria-hidden="true" /> Open to opportunities
               </span>
               <strong>Full-time · Cairo or remote</strong>
-              <p>Available for junior penetration testing, security analyst, and application security roles.</p>
+              <p>Available for junior security analyst, SOC analyst, penetration testing, and application security roles.</p>
               <a className="button button-full" href={`mailto:${EMAIL}?subject=Security%20role%20opportunity`}>
                 Start a conversation <ArrowUpRight size={14} />
               </a>
@@ -1054,10 +1042,10 @@ function Certifications() {
     <section id="certifications" className="pf-section">
       <div className="pf-container">
         <SectionHead
-          eyebrow="Certifications"
+          eyebrow="Training & courses"
           icon={Award}
           title="Verified training."
-          lede="Certifications and structured training paths across networking, Linux, offensive security, and web application security. Tap a card to see the focus areas."
+          lede="Certifications and structured paths across networking, Linux, offensive and defensive security, and web application security. Tap a card to see the focus areas."
         />
 
         <div className="pf-cert-grid">
@@ -1258,7 +1246,7 @@ function Contact() {
                 <span className="pf-pulse" aria-hidden="true" /> Open to opportunities
               </span>
               <strong>Full-time · Cairo or remote</strong>
-              <p>Available for junior penetration testing, security analyst, and application security roles.</p>
+              <p>Available for junior security analyst, SOC analyst, penetration testing, and application security roles.</p>
               <a className="button button-full" href={RESUME} download>
                 <Download size={14} /> Download résumé
               </a>
@@ -1279,7 +1267,7 @@ function Footer() {
             <span className="pf-brand-mark">KM</span>
             <span className="pf-brand-copy">
               <strong>Kareem Mousa</strong>
-              <small>Penetration tester</small>
+              <small>Security analyst</small>
             </span>
           </a>
           <p>Built for the work behind the finding.</p>
@@ -1326,7 +1314,7 @@ function Footer() {
 
       <div className="pf-container pf-footer-bottom">
         <span>© 2026 Kareem Mousa Mahmoud</span>
-        <span>Penetration tester · Security engineer</span>
+        <span>Security analyst · Penetration tester</span>
       </div>
     </footer>
   );
