@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentType, type FormEvent, type MouseEvent } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import {
   ArrowRight,
@@ -37,6 +37,7 @@ import {
 } from 'lucide-react';
 import { Blog } from '@/components/blog';
 import { CountUp, Reveal } from '@/components/reveal';
+import { TryHackMeIcon } from '@/components/tryhackme-icon';
 import { SectionHead } from '@/components/section-head';
 
 const EMAIL = 'kareemousa17@gmail.com';
@@ -296,9 +297,8 @@ function SocialLinks({ className = '' }: { className?: string }) {
         rel="noopener"
         aria-label="TryHackMe — koloyakareem17"
         title="TryHackMe — koloyakareem17"
-        className="pf-social-text"
       >
-        THM
+        <TryHackMeIcon size={17} />
       </a>
       <a href={`mailto:${EMAIL}`} aria-label="Email">
         <Mail size={17} />
@@ -1144,11 +1144,11 @@ function Contact() {
     }
   };
 
-  const links: { label: string; value: string; href: string; icon: LucideIcon }[] = [
+  const links: { label: string; value: string; href: string; icon: ComponentType<{ size?: number }> }[] = [
     { label: 'Phone', value: PHONE, href: 'tel:+201124316703', icon: Phone },
     { label: 'LinkedIn', value: 'in/kareemousa', href: LINKEDIN, icon: Linkedin },
     { label: 'GitHub', value: 'koloyakareem', href: GITHUB, icon: Github },
-    { label: 'TryHackMe', value: 'koloyakareem17', href: TRYHACKME, icon: Radar },
+    { label: 'TryHackMe', value: 'koloyakareem17', href: TRYHACKME, icon: TryHackMeIcon },
   ];
 
   return (
@@ -1319,7 +1319,7 @@ function Footer() {
             <Phone size={13} /> {PHONE}
           </a>
           <a href={TRYHACKME} target="_blank" rel="noopener">
-            <Radar size={13} /> TryHackMe · koloyakareem17
+            <TryHackMeIcon size={13} /> TryHackMe · koloyakareem17
           </a>
           <span className="pf-footer-loc">
             <MapPin size={13} /> Cairo, Egypt
