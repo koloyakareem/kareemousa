@@ -47,6 +47,7 @@ const LINKEDIN = 'https://www.linkedin.com/in/kareemousa/';
 const GITHUB = 'https://github.com/koloyakareem';
 const TRYHACKME = 'https://tryhackme.com/p/koloyakareem17';
 const RESUME = `${import.meta.env.BASE_URL}Kareem-Mousa-Mahmoud-Resume.pdf`;
+const NOTES = 'https://koloyakareem.github.io/kareemousanotion/';
 
 const navItems = [
   { id: 'about', label: 'About' },
@@ -409,6 +410,9 @@ function SiteNav({ active }: { active: string }) {
               {item.label}
             </a>
           ))}
+          <a className="pf-nav-link pf-nav-external" href={NOTES} target="_blank" rel="noopener">
+            Notes <ArrowUpRight size={13} />
+          </a>
         </nav>
 
         <div className="pf-nav-actions">
@@ -441,6 +445,10 @@ function SiteNav({ active }: { active: string }) {
               <ArrowRight size={14} />
             </a>
           ))}
+          <a href={NOTES} target="_blank" rel="noopener" onClick={() => setOpen(false)}>
+            Notes
+            <ArrowUpRight size={14} />
+          </a>
         </nav>
         <div className="pf-mobile-foot">
           <SocialLinks />
@@ -1262,6 +1270,9 @@ function Footer() {
               {item.label}
             </a>
           ))}
+          <a href={NOTES} target="_blank" rel="noopener">
+            Notes
+          </a>
           <a href={RESUME} download>
             Résumé
           </a>
