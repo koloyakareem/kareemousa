@@ -35,36 +35,67 @@ export function CertificatesPage() {
 
         <h1 className="article-title">Certificates</h1>
         <p className="article-summary">
-          Scanned copies of the certificates I have earned. Open any entry to view the original PDF.
+          Tap any certificate to open the original PDF in a new tab.
         </p>
 
-        <ul className="certificate-list">
-          {certificateFiles.map((certificate) => (
-            <li className="certificate-item" key={certificate.name}>
-              <span className="certificate-icon">
-                <FileText size={16} />
-              </span>
-              <span className="certificate-body">
-                <span className="certificate-name">
-                  {certificate.name}
-                  {certificate.selfStudy ? <em className="certificate-tag">(self study)</em> : null}
+        <ul className="certificate-gallery">
+          {certificateFiles.map((certificate) => {
+            const inner = (
+              <>
+                <span className="certificate-thumb">
+                  {certificate.thumb ? (
+                    <img
+                      src={`${import.meta.env.BASE_URL}${certificate.thumb}`}
+                      alt={`${certificate.name} certificate`}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span className="certificate-thumb-empty">
+                      <FileText size={34} />
+                    </span>
+                  )}
+                  <span
+                    className={`certificate-thumb-cta${
+                      certificate.pdf ? '' : ' certificate-thumb-cta--muted'
+                    }`}
+                  >
+                    {certificate.pdf ? (
+                      <>
+                        View PDF <ArrowUpRight size={14} />
+                      </>
+                    ) : (
+                      'PDF coming soon'
+                    )}
+                  </span>
                 </span>
-                <span className="certificate-issuer">{certificate.issuer}</span>
-              </span>
-              {certificate.pdf ? (
-                <a
-                  className="certificate-open"
-                  href={`${import.meta.env.BASE_URL}${certificate.pdf}`}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  View PDF <ArrowUpRight size={13} />
-                </a>
-              ) : (
-                <span className="certificate-pending">PDF coming soon</span>
-              )}
-            </li>
-          ))}
+                <span className="certificate-card-body">
+                  <span className="certificate-name">
+                    {certificate.name}
+                    {certificate.selfStudy ? <em className="certificate-tag">(self study)</em> : null}
+                  </span>
+                  <span className="certificate-issuer">{certificate.issuer}</span>
+                </span>
+              </>
+            );
+
+            return (
+              <li className="certificate-gallery-item" key={certificate.name}>
+                {certificate.pdf ? (
+                  <a
+                    className="certificate-card"
+                    href={`${import.meta.env.BASE_URL}${certificate.pdf}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${certificate.name} certificate PDF in a new tab`}
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  <div className="certificate-card certificate-card--pending">{inner}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </article>
     </main>
