@@ -7,6 +7,7 @@ import {
   Network,
   ScanLine,
   Search,
+  Smartphone,
   Sparkles,
   Wifi,
 } from 'lucide-react';
@@ -19,6 +20,7 @@ const categoryIcons: Record<string, typeof Search> = {
   Exploitation: Bug,
   'Active Directory': Network,
   Wireless: Wifi,
+  'Mobile App PenTesting': Smartphone,
 };
 
 function CategoryIcon({ category, size = 15 }: { category: string; size?: number }) {

@@ -63,7 +63,7 @@ const NAV_IDS = navItems.map((item) => item.id);
 
 const heroStats: { icon: LucideIcon; value: number; suffix: string; label: string }[] = [
   { icon: Target, value: 50, suffix: '+', label: 'PortSwigger labs' },
-  { icon: Award, value: 6, suffix: '', label: 'Certifications' },
+  { icon: Award, value: 8, suffix: '', label: 'Certifications' },
   { icon: ShieldCheck, value: 100, suffix: '%', label: 'Bypasses closed' },
 ];
 
@@ -249,12 +249,14 @@ const projects: Project[] = [
 ];
 
 const certifications: { name: string; issuer: string; area: string; icon: LucideIcon; topics: string[] }[] = [
-  { name: 'CCNA v1.1 200-301', issuer: 'Cisco', area: 'Networking', icon: Network, topics: ['Routing & switching', 'VLANs and trunking', 'OSPF fundamentals', 'ACLs & security'] },
-  { name: 'Practical Ethical Hacking', issuer: 'TCM Security', area: 'Offensive security', icon: Crosshair, topics: ['Reconnaissance', 'Exploitation', 'Active Directory', 'Web attacks'] },
-  { name: 'Red Hat Linux Administration 1', issuer: 'Red Hat', area: 'Linux administration', icon: Terminal, topics: ['Users & permissions', 'Services & systemd', 'Storage basics', 'Bash & automation'] },
+  { name: 'CCNA: Introduction to Networks', issuer: 'Cisco Networking Academy', area: 'Networking', icon: Network, topics: ['Routing & switching', 'VLANs and trunking', 'IPv4 & IPv6', 'ACLs & security'] },
+  { name: 'Ethical Hacking', issuer: 'ITI Mahara-Tech', area: 'Offensive security', icon: Crosshair, topics: ['Reconnaissance', 'Exploitation', 'Post-exploitation', 'Web attacks'] },
+  { name: 'Introduction to Network Security', issuer: 'ITI Mahara-Tech', area: 'Network security', icon: ShieldCheck, topics: ['Threat landscape', 'Defense in depth', 'Access control', 'Secure protocols'] },
+  { name: 'Red Hat System Administration I', issuer: 'ITI Mahara-Tech', area: 'Linux administration', icon: Terminal, topics: ['Users & permissions', 'Services & systemd', 'Storage basics', 'Bash & automation'] },
+  { name: 'OWASP Top 10 (Web) 2021', issuer: 'ITI Mahara-Tech', area: 'Web security', icon: Lock, topics: ['Injection', 'Broken access control', 'XSS & CSRF', 'Security misconfiguration'] },
+  { name: 'Cybersecurity for Beginners', issuer: 'ITI Mahara-Tech', area: 'Cybersecurity foundation', icon: GraduationCap, topics: ['Network security', 'Cryptography basics', 'SOC fundamentals', 'Risk & governance'] },
+  { name: 'Microsoft Cybersecurity Bootcamp', issuer: 'Sprints x Microsoft', area: 'Cybersecurity bootcamp', icon: GraduationCap, topics: ['Security fundamentals', 'Cloud security', 'Threat detection', 'Incident response'] },
   { name: 'eJPT v2', issuer: 'INE Security', area: 'Penetration testing', icon: ShieldCheck, topics: ['Host & network auditing', 'Web application attacks', 'Pivoting', 'Reporting'] },
-  { name: 'Cybersecurity Path', issuer: 'ITI Mahara-Tech', area: 'Cybersecurity foundation', icon: GraduationCap, topics: ['Network security', 'Cryptography basics', 'SOC fundamentals', 'Risk & governance'] },
-  { name: 'OWASP Top 10 (Web)', issuer: 'ITI Mahara-Tech', area: 'Web security', icon: Lock, topics: ['Injection', 'Broken access control', 'XSS & CSRF', 'Security misconfiguration'] },
 ];
 
 const approach = [
@@ -1074,12 +1076,12 @@ function Certifications() {
           <div>
             <Award size={18} />
             <span>
-              <strong>Certificates available on request.</strong> I can provide verification links or
-              scanned copies with a job application.
+              <strong>Certificates.</strong> Browse the certificates and their scanned copies in one
+              place.
             </span>
           </div>
-          <a className="button" href={`mailto:${EMAIL}?subject=Certificate%20verification`}>
-            Request verification <ArrowRight size={14} />
+          <a className="button" href="#/certificates">
+            View certificates <ArrowRight size={14} />
           </a>
         </Reveal>
       </div>

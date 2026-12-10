@@ -64,11 +64,19 @@
   "summary": "The basics of testing Wi-Fi networks."
  },
  {
+  "slug": "mobile-app-pentesting",
+  "title": "Mobile App PenTesting",
+  "icon": "📱",
+  "category": "Mobile App PenTesting",
+  "order": 9,
+  "summary": "Mobile app testing from three angles: reading the packaged code, running the app and watching live components, and intercepting its traffic."
+ },
+ {
   "slug": "android-pentesting",
   "title": "Android Pentesting",
   "icon": "🤖",
-  "category": "Android Pentesting",
-  "order": 9,
-  "summary": "Android app and device testing notes are in progress — coming soon."
+  "category": "Mobile App PenTesting",
+  "order": 10,
+  "summary": "Static and dynamic analysis of an Android app: read the APK and manifest, hook the running app with Frida and objection, and intercept traffic with Burp."
  }
 ]
