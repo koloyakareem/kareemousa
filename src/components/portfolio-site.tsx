@@ -262,17 +262,17 @@ const projects: Project[] = [
 ];
 
 const certifications: { name: string; issuer: string; area: string; icon: LucideIcon; topics: string[] }[] = [
-  { name: 'Cisco Certified Network Associate (CCNA) v1.1 200-301', issuer: 'Cisco', area: 'Networking', icon: Network, topics: ['Routing & switching', 'VLANs and trunking', 'IPv4 & IPv6', 'ACLs & security'] },
-  { name: 'Practical Ethical Hacking (PEH)', issuer: 'ITI Mahara-Tech', area: 'Offensive security', icon: Crosshair, topics: ['Reconnaissance', 'Exploitation', 'Post-exploitation', 'Web attacks'] },
-  { name: 'Introduction to Network Security', issuer: 'ITI Mahara-Tech', area: 'Network security', icon: ShieldCheck, topics: ['Threat landscape', 'Defense in depth', 'Access control', 'Secure protocols'] },
-  { name: 'Red Hat Linux System Administration I', issuer: 'Red Hat', area: 'Linux administration', icon: Terminal, topics: ['Users & permissions', 'Services & systemd', 'Storage basics', 'Bash & automation'] },
-  { name: 'eLearnSecurity Junior Penetration Tester (eJPT v2)', issuer: 'INE Security', area: 'Penetration testing', icon: ShieldCheck, topics: ['Host & network auditing', 'Web application attacks', 'Pivoting', 'Reporting'] },
-  { name: 'Cisco Certified Cybersecurity Associate (CyberOps)', issuer: 'Cisco', area: 'Security operations', icon: ShieldCheck, topics: ['SOC operations', 'Threat detection', 'Incident response', 'Network security'] },
   { name: 'Security Operations Center 101 (SOC 101)', issuer: 'TCM Academy', area: 'Security operations', icon: ShieldCheck, topics: ['SOC fundamentals', 'Triage & escalation', 'Detection & monitoring', 'Incident response'] },
+  { name: 'Cisco Certified Cybersecurity Associate (CyberOps)', issuer: 'Cisco', area: 'Security operations', icon: ShieldCheck, topics: ['SOC operations', 'Threat detection', 'Incident response', 'Network security'] },
+  { name: 'eLearnSecurity Junior Penetration Tester (eJPT v2)', issuer: 'INE Security', area: 'Penetration testing', icon: ShieldCheck, topics: ['Host & network auditing', 'Web application attacks', 'Pivoting', 'Reporting'] },
+  { name: 'Practical Ethical Hacking (PEH)', issuer: 'ITI Mahara-Tech', area: 'Offensive security', icon: Crosshair, topics: ['Reconnaissance', 'Exploitation', 'Post-exploitation', 'Web attacks'] },
+  { name: 'Red Hat Linux System Administration I', issuer: 'Red Hat', area: 'Linux administration', icon: Terminal, topics: ['Users & permissions', 'Services & systemd', 'Storage basics', 'Bash & automation'] },
+  { name: 'Cisco Certified Network Associate (CCNA) v1.1 200-301', issuer: 'Cisco', area: 'Networking', icon: Network, topics: ['Routing & switching', 'VLANs and trunking', 'IPv4 & IPv6', 'ACLs & security'] },
   { name: 'OWASP Top 10 (Web)', issuer: 'ITI Mahara-Tech', area: 'Web security', icon: Lock, topics: ['Injection', 'Broken access control', 'XSS & CSRF', 'Security misconfiguration'] },
   { name: 'Cybersecurity Path Completion', issuer: 'ITI Mahara-Tech', area: 'Cybersecurity foundation', icon: GraduationCap, topics: ['Network security', 'Cryptography basics', 'SOC fundamentals', 'Risk & governance'] },
-  { name: 'Cybersecurity for Beginners', issuer: 'ITI Mahara-Tech', area: 'Cybersecurity foundation', icon: GraduationCap, topics: ['Network security', 'Cryptography basics', 'SOC fundamentals', 'Risk & governance'] },
   { name: 'Microsoft Cybersecurity Bootcamp', issuer: 'Sprints x Microsoft', area: 'Cybersecurity bootcamp', icon: GraduationCap, topics: ['Security fundamentals', 'Cloud security', 'Threat detection', 'Incident response'] },
+  { name: 'Cybersecurity for Beginners', issuer: 'ITI Mahara-Tech', area: 'Cybersecurity foundation', icon: GraduationCap, topics: ['Network security', 'Cryptography basics', 'SOC fundamentals', 'Risk & governance'] },
+  { name: 'Introduction to Network Security', issuer: 'ITI Mahara-Tech', area: 'Network security', icon: ShieldCheck, topics: ['Threat landscape', 'Defense in depth', 'Access control', 'Secure protocols'] },
 ];
 
 const approach = [
