@@ -7,6 +7,8 @@ export function CertificatesPage() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
+  const certificates = [...certificateFiles].sort((a, b) => b.date.localeCompare(a.date));
+
   return (
     <main className="article-shell">
       <header className="article-topbar">
@@ -43,7 +45,7 @@ export function CertificatesPage() {
         </p>
 
         <ul className="certificate-gallery">
-          {certificateFiles.map((certificate) => {
+          {certificates.map((certificate) => {
             const inner = (
               <>
                 <span className="certificate-thumb">
