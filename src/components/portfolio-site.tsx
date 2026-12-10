@@ -439,6 +439,16 @@ function SiteNav({ active }: { active: string }) {
         </nav>
 
         <div className="pf-nav-actions">
+          <a
+            className="pf-icon-btn"
+            href={TRYHACKME}
+            target="_blank"
+            rel="noopener"
+            aria-label="TryHackMe — koloyakareem17"
+            title="TryHackMe — koloyakareem17"
+          >
+            <TryHackMeIcon size={16} />
+          </a>
           <a className="pf-icon-btn" href={GITHUB} target="_blank" rel="noopener" aria-label="GitHub">
             <Github size={16} />
           </a>
