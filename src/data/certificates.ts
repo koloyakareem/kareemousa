@@ -41,7 +41,7 @@ export const certificateFiles: CertificateFile[] = [
     thumb: 'certifications-pdfs/thumbs/cybersecurity-for-beginners.webp',
   },
   {
-    name: 'Computer Networks Fundamentals',
+    name: 'Computer Network Fundamentals',
     issuer: 'ITI Mahara-Tech',
     date: '2026-08-05',
     selfStudy: true,
@@ -49,7 +49,7 @@ export const certificateFiles: CertificateFile[] = [
     thumb: 'certifications-pdfs/thumbs/computer-networks-fundamentals.webp',
   },
   {
-    name: 'Practical Application of Computer Network Fundamentals',
+    name: 'Implementation of Computer Network Fundamentals',
     issuer: 'ITI Mahara-Tech',
     date: '2026-08-05',
     selfStudy: true,
