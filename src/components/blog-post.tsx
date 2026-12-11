@@ -27,10 +27,6 @@ export function BlogPostPage({ slug }: BlogPostPageProps) {
     };
   }, [slug]);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [slug]);
-
   const position = blogIndex.findIndex((item) => item.slug === slug);
   const previous = position > 0 ? blogIndex[position - 1] : null;
   const next = position >= 0 && position < blogIndex.length - 1 ? blogIndex[position + 1] : null;

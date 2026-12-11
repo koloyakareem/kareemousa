@@ -25,6 +25,12 @@ function App() {
   const slug = postMatch?.[1];
   const isCertificates = /^#\/certificates\/?$/i.test(hash);
 
+  useEffect(() => {
+    if (hash.startsWith('#/')) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [hash]);
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>

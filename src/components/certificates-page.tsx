@@ -1,12 +1,7 @@
-import { useEffect } from 'react';
 import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react';
 import { certificateFiles } from '@/data/certificates';
 
 export function CertificatesPage() {
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
-
   const certificates = [...certificateFiles].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
