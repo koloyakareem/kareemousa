@@ -76,7 +76,7 @@ const focusAreas: { title: string; description: string; icon: LucideIcon }[] = [
   {
     title: 'Offensive security & web exploitation',
     description:
-      'Penetration testing and vulnerability assessment across OWASP Top 10 issues — SQLi, XSS, SSRF, IDOR — with Burp Suite Pro, Nmap, and out-of-band testing.',
+      'Penetration testing and vulnerability assessment across OWASP Top 10 issues - SQLi, XSS, SSRF, IDOR - with Burp Suite Pro, Nmap, and out-of-band testing.',
     icon: Bug,
   },
   {
@@ -110,7 +110,7 @@ const skills: {
   {
     title: 'Offensive security',
     category: 'Red team',
-    description: 'Proving how far an attacker can get — and documenting the path.',
+    description: 'Proving how far an attacker can get - and documenting the path.',
     items: ['Penetration testing & assessment', 'OWASP Top 10', 'Web exploitation (SQLi, XSS, SSRF, IDOR)', 'Out-of-band (OOB) testing', 'Burp Suite Pro · Nmap · Metasploit'],
     icon: Bug,
   },
@@ -146,7 +146,7 @@ const skills: {
 
 const experience = [
   {
-    period: 'Dec 2026 — Present',
+    period: 'Dec 2026 - Present',
     role: 'SecOps: Threat Hunting & Incident Response',
     company: 'National Telecommunication Institute (NTI)',
     location: 'Cairo, Egypt',
@@ -154,11 +154,11 @@ const experience = [
       'Triaged live network events using FortiSIEM and FortiAnalyzer, applying Cisco CyberOps frameworks to identify malicious activity and reduce false positives.',
       'Executed proactive hunts using MITRE ATT&CK and the Cyber Kill Chain, deployed CALDERA agents, and wrote custom Sigma rules for detection engineering.',
       'Built a multi-VM enterprise lab on VMware ESXi with a Domain Controller and pfSense, deploying Sysmon, Winlogbeat, and ELK/HELK for centralized log aggregation.',
-      'Executed the full incident-response lifecycle — evidence preservation, forensics, and remediation — and wrote Python, PowerShell, and Bash scripts to automate log parsing and SOC workflows.',
+      'Executed the full incident-response lifecycle - evidence preservation, forensics, and remediation - and wrote Python, PowerShell, and Bash scripts to automate log parsing and SOC workflows.',
     ],
   },
   {
-    period: 'Jun 2026 — Dec 2026',
+    period: 'Jun 2026 - Dec 2026',
     role: 'Vulnerability Analyst & Penetration Tester',
     company: 'Digital Egypt Pioneers Initiative (DEPI)',
     location: 'Cairo, Egypt',
@@ -208,7 +208,7 @@ const projects: Project[] = [
   {
     number: '02',
     tag: 'AI security automation · Nov 2026',
-    title: 'TapToHunt — an autonomous AI bug bounty hunter.',
+    title: 'TapToHunt - an autonomous AI bug bounty hunter.',
     description:
       'A full-stack offensive-security framework orchestrating multi-agent AI to automate target reconnaissance, vulnerability exploitation, and evidence reporting, with a FastAPI command-and-control dashboard.',
     result: '20+',
@@ -246,7 +246,7 @@ const projects: Project[] = [
     tag: 'Graduation project · Spring 2026',
     title: 'Testing the detector against the attacker.',
     description:
-      'Designed an attack-testing framework for the SmartShield intrusion prevention system, simulating XSS, authentication bypass, race conditions, resource exhaustion, adversarial AI, and OT-specific attacks across network and application layers — then worked with developers to close every bypass and lower false-positive detections.',
+      'Designed an attack-testing framework for the SmartShield intrusion prevention system, simulating XSS, authentication bypass, race conditions, resource exhaustion, adversarial AI, and OT-specific attacks across network and application layers - then worked with developers to close every bypass and lower false-positive detections.',
     result: '100%',
     resultLabel: 'identified bypasses closed',
     tags: ['IPS testing', 'Adversarial AI', 'OT security', 'Remediation'],
@@ -295,8 +295,8 @@ function SocialLinks({ className = '' }: { className?: string }) {
         href={TRYHACKME}
         target="_blank"
         rel="noopener"
-        aria-label="TryHackMe — koloyakareem17"
-        title="TryHackMe — koloyakareem17"
+        aria-label="TryHackMe - koloyakareem17"
+        title="TryHackMe - koloyakareem17"
       >
         <TryHackMeIcon size={17} />
       </a>
@@ -415,7 +415,7 @@ function SiteNav({ active }: { active: string }) {
   return (
     <header className={`pf-nav ${scrolled || open ? 'is-scrolled' : ''}`}>
       <div className="pf-nav-inner">
-        <a className="pf-brand" href="#home" onClick={() => setOpen(false)} aria-label="Kareem Mousa Mahmoud — home">
+        <a className="pf-brand" href="#home" onClick={() => setOpen(false)} aria-label="Kareem Mousa Mahmoud - home">
           <span className="pf-brand-copy">
             <strong>Kareem Mousa</strong>
             <small>Security analyst</small>
@@ -444,8 +444,8 @@ function SiteNav({ active }: { active: string }) {
             href={TRYHACKME}
             target="_blank"
             rel="noopener"
-            aria-label="TryHackMe — koloyakareem17"
-            title="TryHackMe — koloyakareem17"
+            aria-label="TryHackMe - koloyakareem17"
+            title="TryHackMe - koloyakareem17"
           >
             <TryHackMeIcon size={16} />
           </a>
@@ -531,9 +531,9 @@ function Hero() {
               Security analyst <span>·</span> Penetration tester
             </p>
             <p className="pf-hero-lede">
-              I work across both sides of security — blue-team detection with SIEM, threat hunting,
+              I work across both sides of security - blue-team detection with SIEM, threat hunting,
               and incident response, and red-team exploitation of web apps, networks, and Active
-              Directory — then automate the repetitive parts with Python and AI.
+              Directory - then automate the repetitive parts with Python and AI.
             </p>
           </Reveal>
 
@@ -642,7 +642,7 @@ function About() {
                   done properly.
                 </>
               }
-              lede="I am a security analyst working across defensive and offensive security — threat hunting and incident response on one side, penetration testing on the other — with a focus on AI-driven automation."
+              lede="I am a security analyst working across defensive and offensive security - threat hunting and incident response on one side, penetration testing on the other - with a focus on AI-driven automation."
             />
             <div className="pf-about-copy">
               <p>
@@ -650,8 +650,8 @@ function About() {
                 University, and I am currently in the SecOps: Threat Hunting &amp; Incident Response
                 program at the National Telecommunication Institute. My background spans SOC
                 operations, infrastructure security, and penetration testing, and I enjoy building
-                Python-based automation — including AI-driven bug-bounty and threat-hunting
-                frameworks — to accelerate discovery and triage.
+                Python-based automation - including AI-driven bug-bounty and threat-hunting
+                frameworks - to accelerate discovery and triage.
               </p>
               <p>
                 I document as I test. A finding is only useful when another engineer can reproduce
@@ -692,7 +692,7 @@ function About() {
               </span>
               <div>
                 <small>B.Sc. Electrical Engineering · Computer &amp; Systems Major</small>
-                <strong>Faculty of Engineering — Ain Shams University</strong>
+                <strong>Faculty of Engineering - Ain Shams University</strong>
                 <span>Graduated Jun 2026</span>
               </div>
             </div>
@@ -742,7 +742,7 @@ function Skills() {
           eyebrow="Capabilities"
           icon={Layers}
           title="Security skills, proven in practice."
-          lede="A working toolkit built through structured labs, a home-range, and real attack-and-fix loops — grouped by where the work happens."
+          lede="A working toolkit built through structured labs, a home-range, and real attack-and-fix loops - grouped by where the work happens."
         />
 
         <div className="pf-filter-bar" role="tablist" aria-label="Filter skills">
@@ -976,7 +976,7 @@ function ScanDemo() {
       </div>
 
       <p className="pf-terminal-note">
-        <Lock size={11} /> Simulated output for demonstration — no traffic leaves your browser.
+        <Lock size={11} /> Simulated output for demonstration - no traffic leaves your browser.
       </p>
     </div>
   );
@@ -1043,7 +1043,7 @@ function Projects() {
                   ) : null}
                   <a
                     className="text-link"
-                    href={`mailto:${EMAIL}?subject=${encodeURIComponent(`${project.title} — case study request`)}`}
+                    href={`mailto:${EMAIL}?subject=${encodeURIComponent(`${project.title} - case study request`)}`}
                   >
                     Request the full case study <ArrowUpRight size={13} />
                   </a>
@@ -1231,7 +1231,7 @@ function Contact() {
               <p className="pf-form-status" aria-live="polite">
                 {status === 'sent'
                   ? 'Your email client should open with the message ready to send. If it does not, email me directly.'
-                  : 'This form opens your email client — no data is stored on this site.'}
+                  : 'This form opens your email client - no data is stored on this site.'}
               </p>
             </form>
           </Reveal>
@@ -1292,7 +1292,6 @@ function Footer() {
       <div className="pf-container pf-footer-grid">
         <div className="pf-footer-brand">
           <a className="pf-brand" href="#home">
-            <span className="pf-brand-mark">KM</span>
             <span className="pf-brand-copy">
               <strong>Kareem Mousa</strong>
               <small>Security analyst</small>

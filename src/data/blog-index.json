@@ -5,7 +5,7 @@
   "icon": "🔍",
   "category": "Reconnaissance",
   "order": 1,
-  "summary": "This section covers the information-gathering (reconnaissance) phase of a penetration test — learning about a target before attacking it."
+  "summary": "This section covers the information-gathering (reconnaissance) phase of a penetration test - learning about a target before attacking it."
  },
  {
   "slug": "web-application-recon",

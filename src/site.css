@@ -1,5 +1,5 @@
 /* ============================================================
-   Single-page portfolio — built on the existing violet palette
+   Single-page portfolio - built on the existing violet palette
    ============================================================ */
 
 .pf-site {
@@ -201,18 +201,6 @@
   flex: 0 0 auto;
   align-items: center;
   gap: 10px;
-}
-.pf-brand-mark {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #c0485a, #8c2f3b);
-  color: #fff;
-  font: 600 11px/1 'DM Mono', monospace;
-  letter-spacing: 0.02em;
-  box-shadow: 0 8px 24px -10px rgba(192, 72, 90, 0.9);
 }
 .pf-brand-copy {
   display: flex;

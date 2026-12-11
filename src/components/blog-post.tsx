@@ -39,8 +39,7 @@ export function BlogPostPage({ slug }: BlogPostPageProps) {
     <main className="article-shell">
       <header className="article-topbar">
         <div className="article-topbar-inner">
-          <a className="brand" href="#about" aria-label="Kareem Mousa Mahmoud — home">
-            <span className="brand-mark">KM</span>
+          <a className="brand" href="#about" aria-label="Kareem Mousa Mahmoud - home">
             <span className="brand-copy">
               <strong>Kareem Mousa Mahmoud</strong>
               <small>Security Analyst</small>

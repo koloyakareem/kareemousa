@@ -933,17 +933,6 @@ h1, h2, h3, h4, p { margin-top: 0; }
   padding: 16px 0;
 }
 .brand { display: flex; align-items: center; gap: 11px; }
-.brand-mark {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid rgba(240, 162, 172, 0.45);
-  border-radius: 9px;
-  background: var(--violet-soft);
-  color: var(--violet-bright);
-  font: 600 11px/1 'DM Mono', monospace;
-}
 .brand-copy { display: flex; flex-direction: column; gap: 1px; }
 .brand-copy strong { font-size: 12px; letter-spacing: -0.01em; }
 .brand-copy small { color: var(--muted-2); font: 8.5px/1.2 'DM Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase; }

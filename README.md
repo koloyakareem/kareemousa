@@ -1,4 +1,4 @@
-# Kareem Mousa Mahmoud — Cybersecurity Portfolio
+# Kareem Mousa Mahmoud - Cybersecurity Portfolio
 
 Standalone React + Vite portfolio prepared for GitHub Pages.
 
